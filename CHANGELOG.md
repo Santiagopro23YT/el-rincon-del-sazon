@@ -6,13 +6,14 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 | Sprint | Entregables | Estado |
 |---|---|---|
-| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases) y prototipo de interfaces. | En curso (SRS, historias de usuario y Product Backlog completados) |
+| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases) y prototipo de interfaces. | En curso (SRS, historias de usuario, Product Backlog y MER completados) |
 | **Semana 2 — Backend y base de datos** | Base de datos MySQL (`sql/schema.sql`), API REST en Node.js, autenticación/autorización, CRUD (menú, pedidos, mesas, cocina, administración) y documentación de endpoints. | Pendiente |
 | **Semana 3 — Frontend e integración** | Interfaz responsive en React, integración con API REST, validaciones y pruebas de integración. | Pendiente |
 | **Semana 4 — Pruebas y despliegue** | Pruebas funcionales y de usabilidad, despliegue (MVP), documentación del uso de IA y sustentación. | Pendiente |
 
 ## Versiones
 
+- **[0.1.4]** `docs(mer): incorporar modelo entidad relación en drawio y png` (`docs/mer`) — Incorporación del MER para MySQL 8.0 (`evidence/documentation/MER.drawio` y `evidence/documentation/MER.png`) con 7 entidades normalizadas y 6 relaciones `1:N`.
 - **[0.1.3]** `docs(docs): incorporar historias de usuario y product backlog` (`docs/historias-usuario-backlog`) — Incorporación del documento Word de Historias de Usuario y Product Backlog (`evidence/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx`) bajo normas APA 7 y Arial 12.
 - **[0.1.2]** `docs(docs): renombrar carpeta de evidencias a inglés` (`docs/renombrar-evidence-documentation`) — Reubicación del SRS en `evidence/documentation/SRS_El_Rincon_del_Sazon.docx` y actualización de enlaces.
 - **[0.1.1]** `docs(srs): incorporar documento srs en formato apa 7` (`docs/srs`) — Incorporación del SRS en Word (`evidence/documentation/SRS_El_Rincon_del_Sazon.docx`) bajo normas APA 7 y Arial 12.

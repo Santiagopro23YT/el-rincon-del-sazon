@@ -1,0 +1,163 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="nZG2cSEbV_POcLTJJq2a">
+    <mxGraphModel dx="1704" dy="936" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame-container" parent="1" style="html=1;whiteSpace=wrap;strokeColor=#333333;strokeWidth=1.5;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="" vertex="1">
+          <mxGeometry height="740" width="1380" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="frame-title" parent="1" style="html=1;whiteSpace=wrap;strokeColor=#333333;strokeWidth=1.5;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;MER - El Rincón del Sazón&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="1380" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_roles" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="116" width="230" x="75" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="roles_hdr" parent="grp_roles" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;roles&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="230" as="geometry" />
+        </mxCell>
+        <mxCell id="roles_pk" parent="grp_roles" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_rol INT" vertex="1">
+          <mxGeometry height="28" width="230" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="roles_attrs" parent="grp_roles" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="nombre VARCHAR(30) UNIQUE&lt;br&gt;descripcion VARCHAR(150)" vertex="1">
+          <mxGeometry height="56" width="230" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_usuarios" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="220" width="255" x="400" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios_hdr" parent="grp_usuarios" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;usuarios&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="255" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios_pk" parent="grp_usuarios" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_usuario INT" vertex="1">
+          <mxGeometry height="28" width="255" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios_fk_rol" parent="grp_usuarios" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;FK&lt;/b&gt; id_rol INT" vertex="1">
+          <mxGeometry height="28" width="255" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="usuarios_attrs" parent="grp_usuarios" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="nombre VARCHAR(100)&lt;br&gt;correo VARCHAR(120) UNIQUE&lt;br&gt;password_hash VARCHAR(255)&lt;br&gt;activo BOOLEAN&lt;br&gt;creado_en DATETIME&lt;br&gt;actualizado_en DATETIME" vertex="1">
+          <mxGeometry height="132" width="255" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pedidos" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="267" width="265" x="750" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="pedidos_hdr" parent="grp_pedidos" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;pedidos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="265" as="geometry" />
+        </mxCell>
+        <mxCell id="pedidos_pk" parent="grp_pedidos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_pedido INT" vertex="1">
+          <mxGeometry height="28" width="265" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="pedidos_fk_usuario" parent="grp_pedidos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;FK&lt;/b&gt; id_usuario INT" vertex="1">
+          <mxGeometry height="28" width="265" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pedidos_fk_mesa" parent="grp_pedidos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;FK&lt;/b&gt; id_mesa INT" vertex="1">
+          <mxGeometry height="28" width="265" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="pedidos_attrs" parent="grp_pedidos" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="estado ENUM('pendiente',&lt;br&gt;  'en_preparacion', 'listo',&lt;br&gt;  'entregado', 'cancelado')&lt;br&gt;total DECIMAL(10,2)&lt;br&gt;observaciones VARCHAR(255)&lt;br&gt;creado_en DATETIME&lt;br&gt;actualizado_en DATETIME" vertex="1">
+          <mxGeometry height="151" width="265" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_mesas" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="192" width="270" x="1110" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mesas_hdr" parent="grp_mesas" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;mesas&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="270" as="geometry" />
+        </mxCell>
+        <mxCell id="mesas_pk" parent="grp_mesas" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_mesa INT" vertex="1">
+          <mxGeometry height="28" width="270" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="mesas_attrs" parent="grp_mesas" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="numero INT UNIQUE&lt;br&gt;capacidad INT&lt;br&gt;estado ENUM('disponible',&lt;br&gt;  'ocupada', 'reservada')&lt;br&gt;activa BOOLEAN&lt;br&gt;creado_en DATETIME" vertex="1">
+          <mxGeometry height="132" width="270" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_categorias" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="154" width="230" x="75" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="categorias_hdr" parent="grp_categorias" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;categorias&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="230" as="geometry" />
+        </mxCell>
+        <mxCell id="categorias_pk" parent="grp_categorias" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_categoria INT" vertex="1">
+          <mxGeometry height="28" width="230" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="categorias_attrs" parent="grp_categorias" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="nombre VARCHAR(60) UNIQUE&lt;br&gt;descripcion VARCHAR(200)&lt;br&gt;activa BOOLEAN&lt;br&gt;creado_en DATETIME" vertex="1">
+          <mxGeometry height="94" width="230" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_productos" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="239" width="255" x="400" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="productos_hdr" parent="grp_productos" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;productos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="255" as="geometry" />
+        </mxCell>
+        <mxCell id="productos_pk" parent="grp_productos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_producto INT" vertex="1">
+          <mxGeometry height="28" width="255" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="productos_fk_cat" parent="grp_productos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;FK&lt;/b&gt; id_categoria INT" vertex="1">
+          <mxGeometry height="28" width="255" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="productos_attrs" parent="grp_productos" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="nombre VARCHAR(100)&lt;br&gt;descripcion VARCHAR(255)&lt;br&gt;precio DECIMAL(10,2)&lt;br&gt;disponible BOOLEAN&lt;br&gt;activo BOOLEAN&lt;br&gt;creado_en DATETIME&lt;br&gt;actualizado_en DATETIME" vertex="1">
+          <mxGeometry height="151" width="255" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_detalle_pedidos" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="210" width="265" x="750" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="detalle_pedidos_hdr" parent="grp_detalle_pedidos" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=13;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;detalle_pedidos&lt;/b&gt;" vertex="1">
+          <mxGeometry height="32" width="265" as="geometry" />
+        </mxCell>
+        <mxCell id="detalle_pk" parent="grp_detalle_pedidos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;PK&lt;/b&gt; id_detalle_pedido INT" vertex="1">
+          <mxGeometry height="28" width="265" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="detalle_fk_pedido" parent="grp_detalle_pedidos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;FK&lt;/b&gt; id_pedido INT" vertex="1">
+          <mxGeometry height="28" width="265" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="detalle_fk_producto" parent="grp_detalle_pedidos" style="html=1;whiteSpace=wrap;align=left;spacingLeft=8;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="&lt;b&gt;FK&lt;/b&gt; id_producto INT" vertex="1">
+          <mxGeometry height="28" width="265" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="detalle_pedidos_attrs" parent="grp_detalle_pedidos" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;strokeColor=#333333;fontSize=11;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="cantidad INT&lt;br&gt;precio_unitario DECIMAL(10,2)&lt;br&gt;subtotal DECIMAL(10,2)&lt;br&gt;notas VARCHAR(200)" vertex="1">
+          <mxGeometry height="94" width="265" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_leyenda" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="184" width="270" x="1110" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda_hdr" parent="grp_leyenda" style="html=1;whiteSpace=wrap;strokeColor=#333333;fontStyle=1;fontSize=12;" value="Convenciones del modelo" vertex="1">
+          <mxGeometry height="30" width="270" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda_body" parent="grp_leyenda" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=8;spacingTop=8;strokeColor=#333333;fontSize=11;" value="&lt;b&gt;PK&lt;/b&gt;: Llave primaria (AUTO_INCREMENT)&lt;br&gt;&lt;b&gt;FK&lt;/b&gt;: Llave foránea (integridad referencial)&lt;br&gt;&lt;b&gt;1:N&lt;/b&gt;: Relación uno a muchos (Crow's Foot)&lt;br&gt;&lt;b&gt;Motor&lt;/b&gt;: MySQL 8.0 (InnoDB, UTF8MB4)&lt;br&gt;&lt;b&gt;Normalización&lt;/b&gt;: 1FN – 3FN&lt;br&gt;&lt;b&gt;Proyecto&lt;/b&gt;: ADSO — Ficha 3407799" vertex="1">
+          <mxGeometry height="154" width="270" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_roles_usuarios" edge="1" parent="1" source="roles_pk" target="usuarios_fk_rol" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=1.5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_roles_usuarios_lbl" parent="1" style="text;align=center;fontStyle=1;fontSize=11;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;html=1;" value="1:N (asigna)" vertex="1">
+          <mxGeometry height="24" width="86" x="309" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_usuarios_pedidos" edge="1" parent="1" source="usuarios_pk" target="pedidos_fk_usuario" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=1.5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_usuarios_pedidos_lbl" parent="1" style="text;align=center;fontStyle=1;fontSize=11;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;html=1;" value="1:N (registra)" vertex="1">
+          <mxGeometry height="24" width="86" x="659" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_mesas_pedidos" edge="1" parent="1" source="mesas_pk" target="pedidos_fk_mesa" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=1.5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_mesas_pedidos_lbl" parent="1" style="text;align=center;fontStyle=1;fontSize=11;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;html=1;" value="1:N (atiende)" vertex="1">
+          <mxGeometry height="24" width="86" x="1019" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pedidos_detalle" edge="1" parent="1" source="pedidos_attrs" target="detalle_pedidos_hdr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=1.5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_pedidos_detalle_lbl" parent="1" style="text;align=center;fontStyle=1;fontSize=11;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;html=1;" value="1:N (contiene)" vertex="1">
+          <mxGeometry height="24" width="96" x="890" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_categorias_productos" edge="1" parent="1" source="categorias_pk" target="productos_fk_cat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=1.5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_categorias_productos_lbl" parent="1" style="text;align=center;fontStyle=1;fontSize=11;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;html=1;" value="1:N (clasifica)" vertex="1">
+          <mxGeometry height="24" width="88" x="309" y="489" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_productos_detalle" edge="1" parent="1" source="productos_pk" target="detalle_fk_producto" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#333333;strokeWidth=1.5;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_productos_detalle_lbl" parent="1" style="text;align=center;fontStyle=1;fontSize=11;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;html=1;" value="1:N (incluye)" vertex="1">
+          <mxGeometry height="24" width="86" x="659" y="489" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
