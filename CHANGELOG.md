@@ -6,11 +6,12 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 | Sprint | Entregables | Estado |
 |---|---|---|
-| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases) y prototipo de interfaces. | Pendiente |
+| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases) y prototipo de interfaces. | En curso (SRS completado) |
 | **Semana 2 — Backend y base de datos** | Base de datos MySQL (`sql/schema.sql`), API REST en Node.js, autenticación/autorización, CRUD (menú, pedidos, mesas, cocina, administración) y documentación de endpoints. | Pendiente |
 | **Semana 3 — Frontend e integración** | Interfaz responsive en React, integración con API REST, validaciones y pruebas de integración. | Pendiente |
 | **Semana 4 — Pruebas y despliegue** | Pruebas funcionales y de usabilidad, despliegue (MVP), documentación del uso de IA y sustentación. | Pendiente |
 
 ## Versiones
 
+- **[0.1.1]** `docs(srs): incorporar documento srs en formato apa 7` (`docs/srs`) — Incorporación del SRS en Word (`evidencias/documentacion/SRS_El_Rincon_del_Sazon.docx`) bajo normas APA 7 y Arial 12.
 - **[0.1.0]** `docs(docs): adaptar documentación base del proyecto` (`docs/base-documental`) — Base documental (`README.md`, `CONTRIBUTING.md`, `docs/COMMITS.md` y `CHANGELOG.md`) y flujo de trabajo inicial para *El Rincón del Sazón* (React / Node.js / MySQL).
