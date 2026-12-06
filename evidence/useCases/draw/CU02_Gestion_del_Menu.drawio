@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="CU-02 Gestión del menú" id="CU02GestionMenu">
+    <mxGraphModel dx="1100" dy="730" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys-container" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;rounded=0;fillColor=none;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="210" y="40" width="740" height="695" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-title" value="El Rincón del Sazón — Gestión del menú" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#222222;text;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="sys-container">
+          <mxGeometry x="0" y="10" width="740" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" value="Administrador" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="355" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-mesero" value="Mesero" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="75" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-cocinero" value="Cocinero" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="215" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-consultar-menu" value="Consultar menú" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="75" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-crear-cat" value="Crear categoría" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="152" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-consultar-cat" value="Consultar categorías" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="229" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-editar-cat" value="Editar categoría" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="306" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-desactivar-cat" value="Desactivar categoría" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="383" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-registrar-plato" value="Registrar plato" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="460" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-editar-plato" value="Editar plato" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="537" width="220" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-disp-plato" value="Cambiar disponibilidad
+de plato" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="614" width="220" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-filtrar" value="Filtrar platos" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="455" y="265" width="225" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-sel-cat" value="Seleccionar categoría" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="455" y="460" width="225" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="note-menu" value="&lt;b&gt;Reglas de negocio (RN-01, RN-06):&lt;/b&gt;&lt;br&gt;Los platos no disponibles o de categorías inactivas no se muestran para pedidos; se usa desactivación sin borrado físico." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontFamily=Arial;fontSize=12;fontColor=#222222;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;strokeColor=#222222;strokeWidth=1.3;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="435" y="565" width="270" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-menu" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-consultar-menu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-ccat" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-crear-cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-lcat" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-consultar-cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-ecat" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-editar-cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-dcat" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-desactivar-cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-rpl" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-registrar-plato">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-epl" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-editar-plato">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-dpl" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-disp-plato">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-mesero-menu" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-mesero" target="uc-consultar-menu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-cocinero-menu" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-cocinero" target="uc-consultar-menu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-filtrar" value="«extend»" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;exitX=0;exitY=0.25;entryX=0.88;entryY=0.9;" edge="1" parent="sys-container" source="uc-filtrar" target="uc-consultar-menu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-sel-cat" value="«include»" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="sys-container" source="uc-registrar-plato" target="uc-sel-cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-note-menu" value="" style="html=1;rounded=0;strokeColor=#555555;strokeWidth=1.2;dashed=1;dashPattern=4 4;endArrow=none;startArrow=none;exitX=0;exitY=0.6;entryX=1;entryY=0.5;" edge="1" parent="sys-container" source="note-menu" target="uc-disp-plato">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
