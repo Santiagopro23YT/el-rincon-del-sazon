@@ -39,6 +39,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 
 - [Especificación de Requisitos de Software (SRS)](evidence/documentation/SRS_El_Rincon_del_Sazon.docx)
 - [Historias de Usuario y Product Backlog](evidence/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx)
+- [Modelo Entidad-Relación (MER — imagen)](evidence/documentation/MER.png) · [Editable draw.io](evidence/documentation/MER.drawio)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
 - [Historial de cambios](CHANGELOG.md)
