@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="CU-04 Tablero de cocina" id="CU04TableroCocina">
+    <mxGraphModel dx="1100" dy="730" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys-container" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;rounded=0;fillColor=none;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="210" y="45" width="740" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-title" value="El Rincón del Sazón — Tablero de cocina" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#222222;text;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="sys-container">
+          <mxGeometry x="0" y="10" width="740" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-cocinero" value="Cocinero" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="145" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" value="Administrador" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="385" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-mesero" value="Mesero" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="235" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-ver-comandas" value="Consultar comandas activas" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="85" width="235" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-iniciar-prep" value="Iniciar preparación
+de pedido" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="195" width="235" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-marcar-listo" value="Marcar pedido como listo" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="310" width="235" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-entregar" value="Confirmar entrega
+de pedido" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="455" y="195" width="230" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-liberar-mesa" value="Liberar mesa" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="455" y="355" width="230" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="note-cocina" value="&lt;b&gt;Flujo alternativo (RN-04, RN-05):&lt;/b&gt;&lt;br&gt;Si se intenta un salto de estado no secuencial se rechaza el cambio. La mesa se libera solo si no tiene otros pedidos activos." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontFamily=Arial;fontSize=12;fontColor=#222222;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;strokeColor=#222222;strokeWidth=1.3;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="405" width="300" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="a-coc-comandas" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-cocinero" target="uc-ver-comandas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-coc-iniciar" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-cocinero" target="uc-iniciar-prep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-coc-listo" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-cocinero" target="uc-marcar-listo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-mesero-entregar" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-mesero" target="uc-entregar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gen-admin-cocinero" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=26;" edge="1" parent="1" source="actor-admin" target="actor-cocinero">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext-liberar-mesa" value="«extend»" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="sys-container" source="uc-liberar-mesa" target="uc-entregar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-note-cocina" value="" style="html=1;rounded=0;strokeColor=#555555;strokeWidth=1.2;dashed=1;dashPattern=4 4;endArrow=none;startArrow=none;exitX=0.45;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="sys-container" source="note-cocina" target="uc-marcar-listo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

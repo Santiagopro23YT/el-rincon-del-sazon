@@ -40,6 +40,12 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 - [Especificación de Requisitos de Software (SRS)](evidence/documentation/SRS_El_Rincon_del_Sazon.docx)
 - [Historias de Usuario y Product Backlog](evidence/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx)
 - [Modelo Entidad-Relación (MER — imagen)](evidence/documentation/MER.png) · [Editable draw.io](evidence/documentation/MER.drawio)
+- **Diagramas de casos de uso (UML 2.5):**
+  - [CU-01 Autenticación y usuarios](evidence/useCases/png/CU01_Autenticacion_y_Usuarios.png) · [draw.io](evidence/useCases/draw/CU01_Autenticacion_y_Usuarios.drawio)
+  - [CU-02 Gestión del menú](evidence/useCases/png/CU02_Gestion_del_Menu.png) · [draw.io](evidence/useCases/draw/CU02_Gestion_del_Menu.drawio)
+  - [CU-03 Mesas y pedidos](evidence/useCases/png/CU03_Mesas_y_Pedidos.png) · [draw.io](evidence/useCases/draw/CU03_Mesas_y_Pedidos.drawio)
+  - [CU-04 Tablero de cocina](evidence/useCases/png/CU04_Tablero_de_Cocina.png) · [draw.io](evidence/useCases/draw/CU04_Tablero_de_Cocina.drawio)
+  - [CU-05 Reportes administrativos](evidence/useCases/png/CU05_Reportes_Administrativos.png) · [draw.io](evidence/useCases/draw/CU05_Reportes_Administrativos.drawio)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
 - [Historial de cambios](CHANGELOG.md)

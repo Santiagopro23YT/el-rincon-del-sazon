@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="CU-05 Reportes administrativos" id="CU05ReportesAdmin">
+    <mxGraphModel dx="1100" dy="730" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys-container" value="" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;rounded=0;fillColor=none;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="210" y="45" width="760" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-title" value="El Rincón del Sazón — Reportes administrativos" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontColor=#222222;text;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="sys-container">
+          <mxGeometry x="0" y="10" width="760" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-admin" value="Administrador" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelPerimeter=1;fillColor=#ffffff;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="230" width="55" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-rep-ventas" value="Consultar reporte de ventas" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="90" width="235" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-rep-estados" value="Consultar pedidos por estado" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="215" width="235" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-rep-platos" value="Consultar platos más
+solicitados" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="55" y="340" width="235" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-rango-fechas" value="Filtrar por rango de fechas" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#222222;strokeColor=#222222;strokeWidth=1.6;ellipse;align=center;verticalAlign=middle;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="470" y="180" width="235" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="note-reportes" value="&lt;b&gt;Flujos alternativos (RF-12):&lt;/b&gt;&lt;br&gt;Si el rango de fechas es inválido se rechaza la consulta; si no hay pedidos en el periodo, se muestran totales en cero." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontFamily=Arial;fontSize=12;fontColor=#222222;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;strokeColor=#222222;strokeWidth=1.3;fillColor=#ffffff;" vertex="1" parent="sys-container">
+          <mxGeometry x="455" y="335" width="265" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-ventas" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-rep-ventas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-estados" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-rep-estados">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a-admin-platos" value="" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;endArrow=none;startArrow=none;" edge="1" parent="1" source="actor-admin" target="uc-rep-platos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-fechas-ventas" value="«include»" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;exitX=1;exitY=0.55;entryX=0;entryY=0.25;" edge="1" parent="sys-container" source="uc-rep-ventas" target="uc-rango-fechas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-fechas-estados" value="«include»" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.55;" edge="1" parent="sys-container" source="uc-rep-estados" target="uc-rango-fechas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc-fechas-platos" value="«include»" style="html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#222222;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;exitX=0.95;exitY=0.3;entryX=0.1;entryY=0.9;" edge="1" parent="sys-container" source="uc-rep-platos" target="uc-rango-fechas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-note-rep" value="" style="html=1;rounded=0;strokeColor=#555555;strokeWidth=1.2;dashed=1;dashPattern=4 4;endArrow=none;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="sys-container" source="note-reportes" target="uc-rango-fechas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
