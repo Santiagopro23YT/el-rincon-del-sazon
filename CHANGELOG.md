@@ -13,5 +13,6 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 ## Versiones
 
-- **[0.1.1]** `docs(srs): incorporar documento srs en formato apa 7` (`docs/srs`) — Incorporación del SRS en Word (`evidencias/documentacion/SRS_El_Rincon_del_Sazon.docx`) bajo normas APA 7 y Arial 12.
+- **[0.1.2]** `docs(docs): renombrar carpeta de evidencias a inglés` (`docs/renombrar-evidence-documentation`) — Reubicación del SRS en `evidence/documentation/SRS_El_Rincon_del_Sazon.docx` y actualización de enlaces.
+- **[0.1.1]** `docs(srs): incorporar documento srs en formato apa 7` (`docs/srs`) — Incorporación del SRS en Word (`evidence/documentation/SRS_El_Rincon_del_Sazon.docx`) bajo normas APA 7 y Arial 12.
 - **[0.1.0]** `docs(docs): adaptar documentación base del proyecto` (`docs/base-documental`) — Base documental (`README.md`, `CONTRIBUTING.md`, `docs/COMMITS.md` y `CHANGELOG.md`) y flujo de trabajo inicial para *El Rincón del Sazón* (React / Node.js / MySQL).
