@@ -4,6 +4,8 @@
 -- Contraseña ficticia de prueba para todos los usuarios demo: Sazon2026!
 -- ==============================================================================
 
+SET NAMES utf8mb4;
+
 USE el_rincon_del_sazon;
 
 -- ------------------------------------------------------------------------------
