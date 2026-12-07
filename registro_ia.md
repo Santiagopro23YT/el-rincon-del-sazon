@@ -1,0 +1,56 @@
+# Registro de uso responsable de Inteligencia Artificial
+
+Documentación transversal del uso de herramientas de Inteligencia Artificial durante el desarrollo del proyecto formativo **El Rincón del Sazón — Sistema de pedidos para restaurantes** (Proyecto #5, ADSO — Ficha 3407799, SENA CIES).
+
+- **Aprendiz:** Samuel Santiago Ramirez Fierro
+- **Repositorio:** [el-rincon-del-sazon](https://github.com/Santiagopro23YT/el-rincon-del-sazon)
+
+## 1. Modelo, rol agéntico y herramientas integradas
+
+| Componente | Configuración / Detalle | Rol en el proyecto |
+|---|---|---|
+| **Modelo de IA** | **Gemini 4 Neon** (modo de razonamiento **High**) | Operado como **agente autónomo** mediante Antigravity CLI, capaz de analizar archivos locales, planificar entregas, ejecutar scripts de generación/validación, gestionar Git/GitHub y verificar resultados visuales antes de publicar. |
+| **MCP Penpot** | Conexión **Streamable HTTP** (`https://design.penpot.app/mcp/stream`) | Diseño directo dentro de Penpot: creación de proyecto y archivo, biblioteca local de 12 colores, 12 pantallas responsive (6 escritorio `1440×900` y 6 móvil `390×844`), flujos interactivos (`navigate-to`) y exportación visual (`export_shape`). |
+| **Automatización documental** | Python (`python-docx`, `Pillow`, `pypdfium2`) + Microsoft Word | Construcción de documentos Word bajo normas APA 7 y Arial 12, actualización automática de tablas de contenido en Word e inspección visual página por página. |
+| **Modelado de diagramas** | Generación y validación XML `.drawio` + `app.diagrams.net` | Diseño de MER, casos de uso y diagramas de clases sobre plantillas base suministradas por el aprendiz, con revisión y exportación manual a `.png`. |
+| **Control de versiones** | Git + GitHub CLI (`gh`) | Ejecución supervisada del flujo de ramas y 3 Pull Requests (`<rama>` → `dev` → `qa` → `main`) bajo Conventional Commits. |
+
+## 2. Uso de IA durante la Semana 1 (Sprint 1 — Análisis y diseño)
+
+| Entregable | Cómo se utilizó el agente de IA | Validación y ajustes del aprendiz |
+|---|---|---|
+| **Base documental y flujo Git** | Adaptación de `README.md`, `CONTRIBUTING.md`, `docs/COMMITS.md` y `CHANGELOG.md` al alcance del restaurante (React / Node.js / MySQL) conservando las reglas de commits y 3 PRs. | Revisión de cambios archivo por archivo y aprobación del flujo de publicación en GitHub. |
+| **Documento SRS (Word APA 7)** | Redacción estructurada de planteamiento del problema, objetivos, alcance, 12 `RF`, 6 `RN`, 7 `RNF`, cronograma y referencias en `evidence/documentation/SRS_El_Rincon_del_Sazon.docx` con actualización automática de TOC en Word. | Definición de criterios (portada sin instructor, fecha 1 de diciembre de 2026, Arial 12, carpeta `evidence/documentation/`) y **ajustes manuales directos en las tablas del documento Word** validados por el aprendiz. |
+| **Historias de Usuario y Product Backlog (Word APA 7)** | Estructuración de 5 épicas, Product Backlog priorizado (15 historias, 54 puntos) y criterios de aceptación *Dado/Cuando/Entonces* en `evidence/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx`. | Elección de documento unificado, revisión del contenido y **ajustes manuales directos en las tablas** realizados y validados por el aprendiz. |
+| **Modelo Entidad-Relación (MER)** | Diseño del archivo `MER.drawio` (7 entidades MySQL 8.0 normalizadas 1FN–3FN y 6 relaciones `1:N`) respetando la plantilla inicial del aprendiz. | Solicitud de retiro total de colores de relleno, exportación manual a `MER.png` desde `app.diagrams.net` y reorganización en `evidence/mer/draw/` y `evidence/mer/png/`. |
+| **Diagramas de Casos de Uso (UML 2.5)** | Diseño iterativo de `CU-01` a `CU-05` sobre la plantilla `exampleCase.drawio` y las referencias proporcionadas, contrastando contra `RF-01`–`RF-12` sin ampliar el alcance. | Corrección de la primera propuesta exigiendo cumplimiento estricto de UML 2.5 (acciones específicas en lugar de casos genéricos, flujos alternativos en notas UML, uso estricto de `«include»`/`«extend»`), separación en `draw/` y `png/` y exportación manual a `.png`. |
+| **Diagramas de Clases (UML 2.5 — POO y SOLID)** | Diseño de `DC-01` (modelo de dominio) y `DC-02`/`DC-03` (servicios y repositorios aplicando SRP, ISP y DIP) sin clases fuera del alcance. | Solicitud de limpieza de relleno oscuro en `exampleClass.drawio`, validación previa de `DC-01` antes de generar `DC-02` y `DC-03`, y exportación manual a `.png`. |
+| **Prototipo de interfaces responsive (Penpot)** | Uso del **MCP de Penpot** por parte del agente para crear la identidad visual, construir 6 vistas PC (`1440×900`) y 6 vistas Móvil (`390×844`), conectar navegación interactiva e inspeccionar visualmente cada pantalla exportada. | Auditoría contra los requisitos de `recursos/`, solicitud de limpieza de códigos técnicos visibles (`RF/RN`), creación de enlace público compartido en Penpot, separación en `evidence/prototype/pc/` y `evidence/prototype/movil/` y paridad funcional completa 6×6 entre PC y móvil. |
+
+## 3. Prompts principales utilizados en la Semana 1
+
+A continuación se documentan los prompts más relevantes que guiaron el trabajo con el agente **Gemini 4 Neon (High)**:
+
+1. **Contextualización inicial:** análisis de la carpeta de recursos (`datos_mios.txt`, `asignaciones.md`, `proyectos.txt`, `trabajo.txt`) y del estado del repositorio local/remoto para fijar alcance, ficha y entregables.
+2. **Adaptación de documentación y flujo Git:** adaptación de `README.md`, `CONTRIBUTING.md`, `docs/COMMITS.md` y `CHANGELOG.md` al stack React / Node.js / MySQL preservando las reglas de Conventional Commits y los 3 PRs.
+3. **Generación de SRS y Historias de Usuario en APA 7:** solicitud de documentos Word aplicando normas APA 7, portada estudiantil sin instructor, tabla de contenido automática y tipografía Arial 12.
+4. **Diseño de MER sobre plantilla propia:** construcción de las 7 entidades y relaciones `1:N` directamente sobre `MER.drawio` sin colores de relleno para exportación manual desde `app.diagrams.net`.
+5. **Estandarización UML 2.5 de Casos de Uso:** corrección de notación UML 2.5 (generalización entre actores, sustitución de casos genéricos por acciones específicas, errores documentados como flujos alternativos y contraste estricto con el SRS sin modificarlo).
+6. **Diseño de Diagramas de Clases POO/SOLID:** validación paso a paso empezando por el modelo de dominio (`DC-01`) y luego la arquitectura de servicios y repositorios (`DC-02`, `DC-03`) sobre plantilla sin relleno.
+7. **Configuración de Penpot MCP y prototipado responsive:** configuración del servidor MCP de Penpot en Antigravity CLI, diseño de las pantallas PC y móvil con paridad 6×6, navegación interactiva y separación en `evidence/prototype/pc/` y `evidence/prototype/movil/`.
+
+## 4. Compromiso de uso responsable y dominio técnico
+
+- Todo entregable generado con asistencia del agente fue revisado, validado y ajustado bajo el criterio del aprendiz antes de su publicación en `main`.
+- Ningún token privado (como claves de Penpot MCP o tokens de acceso) se almacena dentro del repositorio Git.
+- En el prototipo y la documentación se utilizan únicamente datos ficticios.
+- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML y diseño visual para sustentarla y realizar ajustes en vivo.
+
+## 5. Seguimiento para próximos sprints
+
+| Sprint | Estado del registro de IA |
+|---|---|
+| **Semana 1 — Análisis y diseño** | Documentado y completado. |
+| **Semana 2 — Backend y base de datos** | Pendiente (se documentarán prompts de MySQL, API REST Node.js, JWT y pruebas Postman). |
+| **Semana 3 — Frontend e integración** | Pendiente (se documentarán prompts de componentes React, integración con API y validaciones). |
+| **Semana 4 — Pruebas y despliegue** | Pendiente (se documentarán prompts de pruebas funcionales, despliegue MVP y cierre final). |
