@@ -58,6 +58,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 - **Evidencias de pruebas (`evidences/tests/`):**
   - **Docker y salud de API (`01_docker_health`):** [Contenedores Docker](evidences/tests/01_docker_health/01_docker_compose_servicios.png) · [GET /api/health (200)](evidences/tests/01_docker_health/02_postman_api_health_200.png) · [Ruta inexistente (404)](evidences/tests/01_docker_health/03_postman_ruta_404.png)
   - **Auth, RBAC y Usuarios (`02_auth_users`):** [Login Admin (200)](evidences/tests/02_auth_users/01_postman_login_admin_200.png) · [Sin token (401)](evidences/tests/02_auth_users/02_postman_usuarios_sin_token_401.png) · [Mesero RBAC (403)](evidences/tests/02_auth_users/03_postman_usuarios_mesero_403.png) · [Listar usuarios Admin (200)](evidences/tests/02_auth_users/04_postman_usuarios_admin_200.png)
+  - **Menú: Categorías y Productos (`03_menu`):** [Filtro de platos (200)](evidences/tests/03_menu/01_postman_productos_filtro_200.png) · [Precio inválido (400)](evidences/tests/03_menu/02_postman_producto_precio_invalido_400.png) · [Disponibilidad rápida (200)](evidences/tests/03_menu/03_postman_producto_disponibilidad_200.png)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
