@@ -1,11 +1,25 @@
 {
   "name": "el-rincon-del-sazon-backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "API REST para El Rincón del Sazón (Node.js + MySQL)",
+  "description": "API REST para El Rincón del Sazón (Node.js + Express + MySQL)",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/**/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
   },
   "engines": {
     "node": ">=20.0.0"

@@ -13,6 +13,7 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 ## Versiones
 
+- **[0.2.3]** `feat(backend): implementar base express, pool mysql y adaptador vercel` (`feat/backend-base`) — Inicialización de Express, `mysql2` con soporte SSL para TiDB Cloud Serverless, manejo global de errores HTTP (`400`–`500`), adaptador Serverless (`backend/api/index.js`, `backend/vercel.json`), endpoint `GET /api/health` con verificación real a MySQL y pruebas automatizadas.
 - **[0.2.2]** `build(sql): configurar docker compose, esquema mysql y datos semilla` (`build/docker-mysql-schema`) — Incorporación de `.gitignore`, `.env.example`, `sql/schema.sql` (7 tablas 3FN compatibles con MySQL 8.0 y TiDB Cloud), `sql/seed.sql` (datos ficticios con hashes `bcrypt`), `docker-compose.yml` y base `backend/Dockerfile`.
 - **[0.2.1]** `docs(evidencias): renombrar a evidences e incorporar informe semana 1` (`docs/informe-semana-1`) — Renombrado de `evidence/` a `evidences/`, creación de `evidences/reports/Samuel_Ramirez_Informe_Semana_1.docx` en formato APA 7 (Arial 12) con todas las evidencias de la Semana 1, adjuntos de ubicación y enlace al repositorio, y actualización de `README.md` y `registro_ia.md`.
 - **[0.2.0]** `docs(ia): incorporar registro de uso de ia y cerrar semana 1` (`docs/registro-ia-cierre-s1`) — Creación de `registro_ia.md` en la raíz del repositorio, publicación de ajustes manuales en tablas del SRS y de Historias de Usuario, enlace en `README.md` y cierre de la Semana 1 (Sprint 1).
