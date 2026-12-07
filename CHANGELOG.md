@@ -6,13 +6,14 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 | Sprint | Entregables | Estado |
 |---|---|---|
-| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases), prototipo responsive y registro inicial de IA. | Completada |
+| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases), prototipo responsive, registro inicial de IA e informe semanal. | Completada |
 | **Semana 2 — Backend y base de datos** | Base de datos MySQL (`sql/schema.sql`), API REST en Node.js, autenticación/autorización, CRUD (menú, pedidos, mesas, cocina, administración) y documentación de endpoints. | Pendiente |
 | **Semana 3 — Frontend e integración** | Interfaz responsive en React, integración con API REST, validaciones y pruebas de integración. | Pendiente |
 | **Semana 4 — Pruebas y despliegue** | Pruebas funcionales y de usabilidad, despliegue (MVP), documentación del uso de IA y sustentación. | Pendiente |
 
 ## Versiones
 
+- **[0.2.1]** `docs(evidencias): renombrar a evidences e incorporar informe semana 1` (`docs/informe-semana-1`) — Renombrado de `evidence/` a `evidences/`, creación de `evidences/reports/Samuel_Ramirez_Informe_Semana_1.docx` en formato APA 7 (Arial 12) con todas las evidencias de la Semana 1, adjuntos de ubicación y enlace al repositorio, y actualización de `README.md` y `registro_ia.md`.
 - **[0.2.0]** `docs(ia): incorporar registro de uso de ia y cerrar semana 1` (`docs/registro-ia-cierre-s1`) — Creación de `registro_ia.md` en la raíz del repositorio, publicación de ajustes manuales en tablas del SRS y de Historias de Usuario, enlace en `README.md` y cierre de la Semana 1 (Sprint 1).
 - **[0.1.7]** `docs(prototipo): incorporar prototipo responsive en penpot pc y móvil` (`docs/prototipo`) — Incorporación de las 12 vistas del prototipo interactivo de Penpot en `evidence/prototype/pc/` (6 vistas escritorio) y `evidence/prototype/movil/` (6 vistas móvil) junto con su enlace público interactivo en `README.md`.
 - **[0.1.6]** `docs(uml): incorporar diagramas de clases y reubicar mer` (`docs/uml-clases`) — Incorporación de los 3 diagramas de clases UML 2.5 (`DC-01` a `DC-03`) en `evidence/classDiagram/draw/` y `evidence/classDiagram/png/`, limpieza de plantilla `exampleClass.drawio` sin relleno y reubicación del MER en `evidence/mer/draw/` y `evidence/mer/png/`.
