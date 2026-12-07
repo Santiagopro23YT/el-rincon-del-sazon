@@ -13,6 +13,7 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 ## Versiones
 
+- **[0.2.5]** `feat(auth): implementar jwt, rbac y crud de usuarios` (`feat/auth-usuarios`) — Implementación de `MySQLUsuarioRepository`, `AuthService`, `UsuarioService`, middlewares JWT/RBAC, endpoints `/api/auth/*` y `/api/usuarios/*` con desactivación lógica (`RN-06`), pruebas automatizadas (`10/10`) y 4 capturas de evidencia en `evidences/tests/02_auth_users/`.
 - **[0.2.4]** `docs(tests): incorporar evidencias de docker y health en postman` (`docs/evidencias-health`) — Creación de `evidences/tests/01_docker_health/` con capturas reales tomadas mediante MCP Computer Use (Docker Desktop, `GET /api/health` 200 OK y error `404` en Postman Desktop) y actualización de `README.md` y `registro_ia.md`.
 - **[0.2.3]** `feat(backend): implementar base express, pool mysql y adaptador vercel` (`feat/backend-base`) — Inicialización de Express, `mysql2` con soporte SSL para TiDB Cloud Serverless, manejo global de errores HTTP (`400`–`500`), adaptador Serverless (`backend/api/index.js`, `backend/vercel.json`), endpoint `GET /api/health` con verificación real a MySQL y pruebas automatizadas.
 - **[0.2.2]** `build(sql): configurar docker compose, esquema mysql y datos semilla` (`build/docker-mysql-schema`) — Incorporación de `.gitignore`, `.env.example`, `sql/schema.sql` (7 tablas 3FN compatibles con MySQL 8.0 y TiDB Cloud), `sql/seed.sql` (datos ficticios con hashes `bcrypt`), `docker-compose.yml` y base `backend/Dockerfile`.

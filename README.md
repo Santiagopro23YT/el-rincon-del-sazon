@@ -57,6 +57,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **Versión Móvil (`390×844`):** [Login](evidences/prototype/movil/01_Inicio_de_Sesion_Movil.png) · [Mesas y Pedido](evidences/prototype/movil/02_Mesas_y_Pedido_Movil.png) · [Cocina](evidences/prototype/movil/03_Tablero_de_Cocina_Movil.png) · [Menú](evidences/prototype/movil/04_Gestion_del_Menu_Movil.png) · [Reportes](evidences/prototype/movil/05_Reportes_Administrativos_Movil.png) · [Usuarios](evidences/prototype/movil/06_Administracion_de_Usuarios_Movil.png)
 - **Evidencias de pruebas (`evidences/tests/`):**
   - **Docker y salud de API (`01_docker_health`):** [Contenedores Docker](evidences/tests/01_docker_health/01_docker_compose_servicios.png) · [GET /api/health (200)](evidences/tests/01_docker_health/02_postman_api_health_200.png) · [Ruta inexistente (404)](evidences/tests/01_docker_health/03_postman_ruta_404.png)
+  - **Auth, RBAC y Usuarios (`02_auth_users`):** [Login Admin (200)](evidences/tests/02_auth_users/01_postman_login_admin_200.png) · [Sin token (401)](evidences/tests/02_auth_users/02_postman_usuarios_sin_token_401.png) · [Mesero RBAC (403)](evidences/tests/02_auth_users/03_postman_usuarios_mesero_403.png) · [Listar usuarios Admin (200)](evidences/tests/02_auth_users/04_postman_usuarios_admin_200.png)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
