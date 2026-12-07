@@ -1,0 +1,13 @@
+{
+  "name": "el-rincon-del-sazon-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "API REST para El Rincón del Sazón (Node.js + MySQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
