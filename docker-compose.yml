@@ -1,0 +1,50 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sazon_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-sazon_root_local}
+      MYSQL_DATABASE: ${DB_NAME:-el_rincon_del_sazon}
+      MYSQL_USER: ${DB_USER:-sazon_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-sazon_pass_local}
+    ports:
+      - "${DB_LOCAL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sazon_backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: ${PORT:-3000}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      JWT_SECRET: ${JWT_SECRET:-cambiar_por_secreto_seguro_minimo_32_caracteres}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-sazon_user}
+      DB_PASSWORD: ${DB_PASSWORD:-sazon_pass_local}
+      DB_NAME: ${DB_NAME:-el_rincon_del_sazon}
+      DB_SSL: "false"
+      DB_POOL_LIMIT: ${DB_POOL_LIMIT:-10}
+    ports:
+      - "${PORT:-3000}:3000"
+
+volumes:
+  mysql_data:
