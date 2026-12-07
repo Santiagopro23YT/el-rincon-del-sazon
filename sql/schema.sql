@@ -5,6 +5,8 @@
 -- Alineado con evidences/mer/draw/MER.drawio y SRS (RF-01 a RF-12, RN-01 a RN-06)
 -- ==============================================================================
 
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS el_rincon_del_sazon
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
