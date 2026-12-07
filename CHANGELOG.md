@@ -6,13 +6,14 @@ Avances de `el-rincon-del-sazon` promovidos mediante Pull Requests (`<rama>` →
 
 | Sprint | Entregables | Estado |
 |---|---|---|
-| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases) y prototipo de interfaces. | En curso (SRS, historias de usuario, Product Backlog, MER y UML completados) |
+| **Semana 1 — Análisis y diseño** | SRS, historias de usuario y Product Backlog, MER (MySQL), diagramas UML (casos de uso y clases) y prototipo de interfaces. | En curso (SRS, historias de usuario, Product Backlog, MER, UML y prototipo completados) |
 | **Semana 2 — Backend y base de datos** | Base de datos MySQL (`sql/schema.sql`), API REST en Node.js, autenticación/autorización, CRUD (menú, pedidos, mesas, cocina, administración) y documentación de endpoints. | Pendiente |
 | **Semana 3 — Frontend e integración** | Interfaz responsive en React, integración con API REST, validaciones y pruebas de integración. | Pendiente |
 | **Semana 4 — Pruebas y despliegue** | Pruebas funcionales y de usabilidad, despliegue (MVP), documentación del uso de IA y sustentación. | Pendiente |
 
 ## Versiones
 
+- **[0.1.7]** `docs(prototipo): incorporar prototipo responsive en penpot pc y móvil` (`docs/prototipo`) — Incorporación de las 12 vistas del prototipo interactivo de Penpot en `evidence/prototype/pc/` (6 vistas escritorio) y `evidence/prototype/movil/` (6 vistas móvil) junto con su enlace público interactivo en `README.md`.
 - **[0.1.6]** `docs(uml): incorporar diagramas de clases y reubicar mer` (`docs/uml-clases`) — Incorporación de los 3 diagramas de clases UML 2.5 (`DC-01` a `DC-03`) en `evidence/classDiagram/draw/` y `evidence/classDiagram/png/`, limpieza de plantilla `exampleClass.drawio` sin relleno y reubicación del MER en `evidence/mer/draw/` y `evidence/mer/png/`.
 - **[0.1.5]** `docs(uml): incorporar diagramas de casos de uso uml 2.5` (`docs/uml-casos-uso`) — Incorporación de los 5 diagramas de casos de uso UML 2.5 (`CU-01` a `CU-05`) en `evidence/useCases/draw/` y `evidence/useCases/png/`, conservando la plantilla base en `evidence/useCases/exampleCase.drawio`.
 - **[0.1.4]** `docs(mer): incorporar modelo entidad relación en drawio y png` (`docs/mer`) — Incorporación del MER para MySQL 8.0 (`evidence/documentation/MER.drawio` y `evidence/documentation/MER.png`) con 7 entidades normalizadas y 6 relaciones `1:N`.
