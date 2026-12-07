@@ -11,6 +11,7 @@ Documentación transversal del uso de herramientas de Inteligencia Artificial du
 |---|---|---|
 | **Modelo de IA** | **Gemini 4 Neon** (modo de razonamiento **High**) | Operado como **agente autónomo** mediante Antigravity CLI, capaz de analizar archivos locales, planificar entregas, ejecutar scripts de generación/validación, gestionar Git/GitHub y verificar resultados visuales antes de publicar. |
 | **MCP Penpot** | Conexión **Streamable HTTP** (`https://design.penpot.app/mcp/stream`) | Diseño directo dentro de Penpot: creación de proyecto y archivo, biblioteca local de 12 colores, 12 pantallas responsive (6 escritorio `1440×900` y 6 móvil `390×844`), flujos interactivos (`navigate-to`) y exportación visual (`export_shape`). |
+| **MCP Computer Use** | **Ghosthand** (`computer-use` por stdio en Antigravity CLI) | Operación automatizada y supervisada de **Docker Desktop** y **Postman Desktop** para ejecutar peticiones reales contra la API local y capturar evidencias visuales en `evidences/tests/`. |
 | **Automatización documental** | Python (`python-docx`, `Pillow`, `pypdfium2`) + Microsoft Word | Construcción de documentos Word bajo normas APA 7 y Arial 12, actualización automática de tablas de contenido en Word e inspección visual página por página. |
 | **Modelado de diagramas** | Generación y validación XML `.drawio` + `app.diagrams.net` | Diseño de MER, casos de uso y diagramas de clases sobre plantillas base suministradas por el aprendiz, con revisión y exportación manual a `.png`. |
 | **Control de versiones** | Git + GitHub CLI (`gh`) | Ejecución supervisada del flujo de ramas y 3 Pull Requests (`<rama>` → `dev` → `qa` → `main`) bajo Conventional Commits. |
@@ -53,6 +54,6 @@ A continuación se documentan los prompts más relevantes que guiaron el trabajo
 | Sprint | Estado del registro de IA |
 |---|---|
 | **Semana 1 — Análisis y diseño** | Documentado y completado. |
-| **Semana 2 — Backend y base de datos** | Pendiente (se documentarán prompts de MySQL, API REST Node.js, JWT y pruebas Postman). |
+| **Semana 2 — Backend y base de datos** | En progreso (documentando Docker Compose, esquema MySQL/TiDB Cloud, API REST Express y capturas en Postman Desktop con MCP Computer Use). |
 | **Semana 3 — Frontend e integración** | Pendiente (se documentarán prompts de componentes React, integración con API y validaciones). |
 | **Semana 4 — Pruebas y despliegue** | Pendiente (se documentarán prompts de pruebas funcionales, despliegue MVP y cierre final). |
