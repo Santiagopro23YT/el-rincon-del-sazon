@@ -10,7 +10,9 @@ Documentación transversal del uso de herramientas de Inteligencia Artificial du
 | Componente | Configuración / Detalle | Rol en el proyecto |
 |---|---|---|
 | **Modelo de IA** | **Gemini 4 Neon** (modo de razonamiento **High**) | Operado como **agente autónomo** mediante Antigravity CLI, capaz de analizar archivos locales, planificar entregas, ejecutar scripts de generación/validación, gestionar Git/GitHub y verificar resultados visuales antes de publicar. |
-| **MCP Penpot** | Conexión **Streamable HTTP** (`https://design.penpot.app/mcp/stream`) | Diseño directo dentro de Penpot: creación de proyecto y archivo, biblioteca local de 12 colores, 12 pantallas responsive (6 escritorio `1440×900` y 6 móvil `390×844`), flujos interactivos (`navigate-to`) y exportación visual (`export_shape`). |
+| **MCP Penpot** | Conexión **Streamable HTTP** (nube en S1 y local `@penpot/mcp@2.15.4` en `http://localhost:4401/mcp` + plugin `4400` en `v1.1.0`) | Diseño directo dentro de Penpot: creación inicial en Semana 1 y **alineación integral en `v1.1.0`** con biblioteca de 26 colores *"Comandero & Mesón"*, tipografías `IBM Plex Sans` / `IBM Plex Mono`, logo personalizado importado y **14 vistas responsive** (`7` escritorio `1440×900` y `7` móvil `390×844`) exportadas mediante `export_shape`. |
+| **Auditoría UX/UI (Impeccable)** | **Impeccable CLI (`v0.1.36`)** integrado globalmente en Antigravity | Crítica heurística dual-agent (`/impeccable critique` con puntaje base `18/40` y `35` hallazgos P0–P3) y ejecución controlada de las 3 fases de rediseño visual y ergonómico (*Comandero & Mesón*) con detector estático/DOM en cero hallazgos. |
+| **Generación de marca (Nano Banana)** | Subagente `image-generator` (Nano Banana) + `Pillow` | Creación del isotipo institucional de *El Rincón del Sazón* (olla de barro tradicional + flama sobre terracota `#B84326` con acento marfil `#F4EFE7` y azafrán `#E09F3E`), exportado con transparencia en `frontend/public/logo.png` (`256×256`) y `favicon.png` (`64×64`). |
 | **MCP Computer Use** | **Ghosthand** (`computer-use` por stdio en Antigravity CLI) | Operación automatizada y supervisada de **Docker Desktop** y **Postman Desktop** para ejecutar peticiones reales contra la API local y capturar evidencias visuales en `evidences/tests/`. |
 | **Pruebas E2E en navegador** | **Playwright CLI** (`playwright-cli` en Chromium headless) | Ejecución de flujos interactivos reales por rol, verificación de `0` errores de consola y captura exacta de vistas responsive en escritorio (`1440×900`) y móvil (`390×844`). |
 | **Automatización documental** | Python (`python-docx`, `Pillow`, `pypdfium2`) + Microsoft Word | Construcción de documentos Word bajo normas APA 7 y Arial 12, actualización automática de tablas de contenido en Word e inspección visual página por página. |
@@ -100,18 +102,29 @@ A continuación se documentan los prompts más relevantes que guiaron el trabajo
 3. **Despliegue real en TiDB Cloud + Vercel y diagnóstico de autodespliegue (`v0.4.4`):** inicialización SQL sobre TLS 1.2, publicación de backend y frontend vía Vercel CLI, verificación en vivo del estado de producción y corrección de `Root Directory` (`backend`/`frontend`) solicitada tras auditoría de estado.
 4. **Guía de sustentación y cierre final del proyecto (`v0.4.5`–`v1.0.0`):** creación de `docs/SUSTENTACION.md`, actualización integral de documentación con el ajuste de Vercel y generación del informe final `Samuel_Ramirez_Informe_Semana_4.docx`.
 
-## 10. Compromiso de uso responsable y dominio técnico
+## 10. Iteración de Rediseño Visual, Identidad de Marca y Alineación Penpot (`v1.1.0`)
+
+Tras evaluar visualmente el MVP inicial en producción, el aprendiz solicitó elevar la calidad visual y ergonómica del aplicativo mediante una auditoría formal y un rediseño integral antes de la sustentación final:
+
+| Entregable | Cómo se utilizó el agente de IA | Validación y ajustes del aprendiz |
+|---|---|---|
+| **Auditoría heurística dual-agent (`Impeccable`)** | Instalación global de **Impeccable CLI (`v0.1.36`)** y ejecución de `/impeccable critique` sobre las 7 pantallas y el sistema global, obteniendo un diagnóstico cuantitativo (`18/40`, `35` hallazgos: `2` P0, `17` P1, `15` P2, `1` P3) priorizando bloqueadores móviles, colisión cromática del terracota y eliminación de jerga académica (`RN-xx`/`HU-xx`/`RBAC`). | Revisión y aprobación del plan visual *"Comandero & Mesón"* dividido en 3 fases ejecutables sin alterar contratos de la API ni romper pruebas existentes. |
+| **Rediseño integral en 3 fases (`frontend/src/`)** | **Fase 1:** migración a `IBM Plex Sans` + `IBM Plex Mono`, 3 superficies reales (`#1C1714` rail, `#EFE9E0` lienzo, `#FFFFFF` tarjetas), paleta semántica desacoplada (7 tintas), `:focus-visible`, `HomeStatusPage` convertido en *Resumen del turno* en vivo y `LoginPage` editorial sin blobs ni texto académico. **Fase 2:** `MesasPedidosPage` con franja unificada KPIs+filtros, *bottom-sheet* móvil inmediato con CTA sticky, confirmación de descarte/cancelación y tarjetas de plato clicables con stepper inline. **Fase 3:** `CocinaPage` KDS con barra compacta de 52px y cabeceras SLA (`<10m`, `10–19m`, `>=20m`), `MenuPage` con interruptores `role="switch"`, `ReportesPage` con resumen de cierre integrado y `UsuariosPage` con badge *Sesión actual*. | Pruebas en entorno local aislado Docker (`http://localhost:5173`), confirmando `10/10` unitarias, `6/6` E2E, `0` errores de consola y `0` desbordamientos horizontales. |
+| **Corrección de scrolls/headers y logo institucional (Nano Banana)** | Diagnóstico y corrección de `overflow-x-hidden` → `overflow-x-clip` en `AppShell.jsx` (restaurando `position: sticky` en escritorio y panel de mesas), cabecera móvil fija de borde a borde (`fixed inset-x-0 top-0`), `scrollbar-gutter: stable` acotado a `>= 1024px`, `.no-scrollbar` en tiras de chips y creación del isotipo con **Nano Banana** exportado en `frontend/public/logo.png` y `favicon.png`. | Solicitud explícita del aprendiz tras revisión en vivo en `localhost:5173`; verificación visual en Playwright (`asideTop: 0`, `headerTop: 0` flush y logo `256×256` cargado sin errores). |
+| **Alineación 1:1 del prototipo en Penpot (`@penpot/mcp`)** | Instalación local de `@penpot/mcp@2.15.4`, actualización de los 26 colores de biblioteca, importación del logo y reconstrucción de las **14 vistas responsive** (`7` PC `1440×900` + `7` móvil `390×844`, añadiendo *Resumen del Turno*), exportadas a `evidences/prototype/` e integradas en los informes y documentación. | Conexión del plugin en Penpot y revisión directa de las 14 vistas alineadas al aplicativo final. |
+
+## 11. Compromiso de uso responsable y dominio técnico
 
 - Todo entregable generado con asistencia del agente fue revisado, validado y ajustado bajo el criterio del aprendiz antes de su publicación en `main`.
 - Ningún token privado (claves de Penpot MCP, API keys de Postman CLI, credenciales de TiDB Cloud, tokens de Vercel o secretos `.env`) se almacena dentro del repositorio Git.
 - En el prototipo, base de datos semilla, interfaz web, despliegue MVP y documentación se utilizan únicamente datos ficticios.
-- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL, frontend React/Tailwind, despliegue en Vercel/TiDB Cloud y pruebas para sustentarla y realizar modificaciones en vivo.
+- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL, frontend React/Tailwind, rediseño *"Comandero & Mesón"*, despliegue en Vercel/TiDB Cloud y pruebas para sustentarla y realizar modificaciones en vivo.
 
-## 11. Estado final del registro de IA por sprint
+## 12. Estado final del registro de IA por sprint
 
 | Sprint | Estado del registro de IA |
 |---|---|
-| **Semana 1 — Análisis y diseño** | Documentado y completado. |
+| **Semana 1 — Análisis y diseño** | Documentado y completado (prototipo actualizado a 14 vistas en `v1.1.0`). |
 | **Semana 2 — Backend y base de datos** | Documentado y completado. |
-| **Semana 3 — Frontend e integración** | Documentado y completado. |
-| **Semana 4 — Pruebas y despliegue** | Documentado y completado. |
+| **Semana 3 — Frontend e integración** | Documentado y completado (evolución visual registrada en `v1.1.0`). |
+| **Semana 4 — Pruebas, despliegue y pulido `v1.1.0`** | Documentado y completado. |

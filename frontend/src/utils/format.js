@@ -11,6 +11,19 @@ const dateTimeFormatter = new Intl.DateTimeFormat("es-CO", {
   minute: "2-digit",
 });
 
+const longDateFormatter = new Intl.DateTimeFormat("es-CO", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+});
+
+const clockFormatter = new Intl.DateTimeFormat("es-CO", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hour12: false,
+});
+
 export function formatCOP(value) {
   const num = Number(value);
   if (!Number.isFinite(num)) return "$ 0";
@@ -24,20 +37,54 @@ export function formatDateTime(isoString) {
   return dateTimeFormatter.format(date);
 }
 
+export function formatLongDate(date = new Date()) {
+  const value = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(value.getTime())) return "";
+  const formatted = longDateFormatter.format(value);
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
+export function formatClock(date = new Date()) {
+  const value = date instanceof Date ? date : new Date(date);
+  if (Number.isNaN(value.getTime())) return "";
+  return clockFormatter.format(value);
+}
+
+export function pluralize(count, singular, plural) {
+  const n = Number(count) || 0;
+  return `${n} ${n === 1 ? singular : plural}`;
+}
+
+export function getElapsedMinutes(isoString, nowMs = Date.now()) {
+  if (!isoString) return 0;
+  const ts = new Date(isoString).getTime();
+  if (Number.isNaN(ts)) return 0;
+  return Math.max(0, Math.floor((nowMs - ts) / 60000));
+}
+
+export function formatElapsedShort(isoString, nowMs = Date.now()) {
+  const diffMin = getElapsedMinutes(isoString, nowMs);
+  if (diffMin < 1) return "Ahora";
+  if (diffMin < 60) return `${diffMin} min`;
+  const h = Math.floor(diffMin / 60);
+  const m = diffMin % 60;
+  return `${h}h ${m}m`;
+}
+
 export const MESA_ESTADOS = {
   disponible: {
     label: "Disponible",
-    badgeClass: "bg-sage-soft text-sage border-sage/20",
-    dotClass: "bg-sage",
+    badgeClass: "bg-laurel-soft text-laurel border-laurel/25",
+    dotClass: "bg-laurel",
   },
   ocupada: {
     label: "Ocupada",
-    badgeClass: "bg-terracotta-soft text-terracotta border-terracotta/20",
-    dotClass: "bg-terracotta",
+    badgeClass: "bg-occupied-soft text-occupied border-occupied/20",
+    dotClass: "bg-occupied",
   },
   reservada: {
     label: "Reservada",
-    badgeClass: "bg-saffron-soft text-saffron border-saffron/25",
+    badgeClass: "bg-saffron-soft text-saffron-ink border-saffron/30",
     dotClass: "bg-saffron",
   },
 };
@@ -45,30 +92,35 @@ export const MESA_ESTADOS = {
 export const PEDIDO_ESTADOS = {
   pendiente: {
     label: "Pendiente",
-    badgeClass: "bg-saffron-soft text-saffron border-saffron/25",
+    badgeClass: "bg-saffron-soft text-saffron-ink border-saffron/30",
+    dotClass: "bg-saffron",
   },
   en_preparacion: {
     label: "En preparación",
-    badgeClass: "bg-terracotta-soft text-terracotta border-terracotta/20",
+    badgeClass: "bg-copper-soft text-copper-ink border-copper/30",
+    dotClass: "bg-copper",
   },
   listo: {
     label: "Listo para servir",
     badgeClass: "bg-teal-soft text-teal border-teal/25",
+    dotClass: "bg-teal",
   },
   entregado: {
     label: "Entregado",
-    badgeClass: "bg-sage-soft text-sage border-sage/20",
+    badgeClass: "bg-laurel-soft text-laurel border-laurel/25",
+    dotClass: "bg-laurel",
   },
   cancelado: {
     label: "Cancelado",
-    badgeClass: "bg-surface-warm text-cocoa border-border-warm",
+    badgeClass: "bg-danger-soft text-danger border-danger/25",
+    dotClass: "bg-danger",
   },
 };
 
 export const ROL_BADGES = {
-  Administrador: "bg-terracotta-soft text-terracotta border-terracotta/25",
-  Mesero: "bg-sage-soft text-sage border-sage/25",
-  Cocinero: "bg-saffron-soft text-saffron border-saffron/25",
+  Administrador: "bg-occupied-soft text-occupied border-occupied/20",
+  Mesero: "bg-laurel-soft text-laurel border-laurel/25",
+  Cocinero: "bg-copper-soft text-copper-ink border-copper/30",
 };
 
 export function getInitials(name = "") {

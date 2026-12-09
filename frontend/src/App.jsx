@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -19,12 +20,44 @@ function RoleHomeRedirect() {
   return <HomeStatusPage />;
 }
 
+function ResponsiveToaster() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 1023px)").matches : false
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return undefined;
+    }
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return (
+    <Toaster
+      position={isMobile ? "bottom-center" : "bottom-right"}
+      offset={isMobile ? 76 : 20}
+      mobileOffset={{ bottom: 76, left: 12, right: 12 }}
+      closeButton
+      richColors
+      toastOptions={{
+        style: {
+          fontFamily: "var(--font-sans)",
+          borderRadius: "0.875rem",
+        },
+      }}
+    />
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        {/* Toaster único en la raíz de la aplicación */}
-        <Toaster position="top-right" richColors closeButton />
+        <ResponsiveToaster />
 
         <Routes>
           <Route path="/login" element={<LoginPage />} />

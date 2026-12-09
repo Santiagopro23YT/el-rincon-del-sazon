@@ -1,28 +1,72 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta Editorial Gastronómica Cálida — El Rincón del Sazón */
-  --color-canvas: #faf7f2;
+  /* Sistema visual "Comandero & Mesón" — El Rincón del Sazón */
+
+  /* Superficies (3 niveles reales) */
+  --color-rail: #1c1714;
+  --color-rail-hover: #2a231e;
+  --color-rail-border: #332b25;
+  --color-rail-ink: #f4efe7;
+  --color-rail-muted: #b5a99c;
+
+  --color-canvas: #efe9e0;
   --color-surface: #ffffff;
-  --color-surface-warm: #f3ece1;
-  --color-border-warm: #e6dccf;
+  --color-surface-inset: #f6f1ea;
+  --color-surface-warm: #e6ddd0;
+  --color-border-warm: #ddd3c4;
+  --color-border-strong: #c8bba8;
+
+  /* Tintas principales */
   --color-espresso: #1f1a17;
-  --color-cocoa: #63564d;
-  --color-terracotta: #c84b31;
-  --color-terracotta-dark: #ae3d26;
-  --color-terracotta-soft: #fcece8;
-  --color-sage: #2f6f4e;
-  --color-sage-soft: #e7f3ec;
-  --color-saffron: #b86b14;
-  --color-saffron-soft: #fef4e5;
-  --color-teal: #1e6b7b;
-  --color-teal-soft: #e6f3f6;
+  --color-cocoa: #5c5047;
 
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  /* Paleta semántica estrictamente desacoplada */
+  /* Marca y CTA primario (Terracota Cocida) */
+  --color-brand: #b84326;
+  --color-brand-dark: #99351c;
+  --color-brand-soft: #fcece7;
+  --color-terracotta: #b84326;
+  --color-terracotta-dark: #99351c;
+  --color-terracotta-soft: #fcece7;
 
-  --shadow-card: 0 1px 2px rgba(31, 26, 23, 0.04), 0 4px 16px rgba(31, 26, 23, 0.04);
-  --shadow-elevated: 0 10px 30px rgba(31, 26, 23, 0.08);
+  /* Error, acciones destructivas y atraso SLA >= 20 min (Carmesí) */
+  --color-danger: #c62828;
+  --color-danger-dark: #a21e1e;
+  --color-danger-soft: #fdecec;
+
+  /* Disponible, entregado y activo (Verde Laurel) */
+  --color-laurel: #236b46;
+  --color-laurel-soft: #e5f3eb;
+  --color-sage: #236b46;
+  --color-sage-soft: #e5f3eb;
+
+  /* Pendiente, reservada, agotado y SLA 10-19 min (Azafrán) */
+  --color-saffron: #b3670c;
+  --color-saffron-ink: #864c07;
+  --color-saffron-soft: #fef3df;
+
+  /* En preparación / fogón (Cobre) */
+  --color-copper: #c25e00;
+  --color-copper-ink: #8f4400;
+  --color-copper-soft: #fff0e0;
+
+  /* Listo para servir / pase (Teal Cerámico) */
+  --color-teal: #14697a;
+  --color-teal-soft: #e4f3f6;
+
+  /* Mesa ocupada (Espresso Tinta) */
+  --color-occupied: #2d2520;
+  --color-occupied-soft: #e7dfd4;
+
+  /* Tipografía operativa: lectura tabular y monoespaciada para folios/relojes */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Elevación sobria (2 pasos) */
+  --shadow-card: 0 1px 2px rgba(28, 23, 20, 0.05), 0 4px 14px rgba(28, 23, 20, 0.04);
+  --shadow-elevated: 0 12px 28px rgba(28, 23, 20, 0.14);
 }
 
 :root {
@@ -30,23 +74,105 @@
   color-scheme: light;
 }
 
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
 html,
 body {
   font-family: var(--font-sans);
   background-color: var(--color-canvas);
   color: var(--color-espresso);
+  caret-color: var(--color-brand);
   -webkit-tap-highlight-color: transparent;
+}
+
+p,
+dd {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+}
+
+/* Foco visible accesible en toda la interfaz */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Barras de desplazamiento cálidas y discretas */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(168, 154, 137, 0.55);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(138, 122, 104, 0.8);
+}
+
+/* Oculta la barra nativa en tiras horizontales de chips/filtros sin bloquear el scroll táctil */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
-.tabular-nums {
+.font-mono {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* Respuesta táctil inmediata en botones y tarjetas interactivas */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Esqueletos de carga para evitar saltos de layout */
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skeleton {
+  background-color: #dfd5c6;
+  border-radius: 0.5rem;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* Respuesta táctil inmediata en botones y controles interactivos */
 .btn-press {
   transition:
     transform 150ms var(--ease-out),
@@ -69,7 +195,7 @@ body {
 
   .card-hover:hover {
     transform: translateY(-2px);
-    border-color: #d6c7b4;
+    border-color: var(--color-border-strong);
     box-shadow: var(--shadow-elevated);
   }
 }
@@ -83,5 +209,10 @@ body {
   .btn-press:active,
   .card-hover:hover {
     transform: none;
+  }
+
+  .skeleton {
+    animation: none;
+    opacity: 0.75;
   }
 }
