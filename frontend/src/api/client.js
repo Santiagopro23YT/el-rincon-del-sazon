@@ -1,7 +1,11 @@
 const DEFAULT_API_URL = "http://localhost:3000/api";
 const TOKEN_STORAGE_KEY = "sazon_auth_token";
 
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/, "");
+const ENV_API_URL =
+  import.meta.env?.VITE_API_URL ||
+  (typeof globalThis.process !== "undefined" ? globalThis.process.env?.VITE_API_URL : undefined);
+
+export const API_BASE_URL = (ENV_API_URL || DEFAULT_API_URL).replace(/\/+$/, "");
 
 let unauthorizedHandler = null;
 
