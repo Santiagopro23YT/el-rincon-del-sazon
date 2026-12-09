@@ -1,4 +1,4 @@
-function createPedidoController(pedidoService) {
+function createPedidoController(pedidoService, cocinaService) {
   return {
     async listar(req, res, next) {
       try {
@@ -28,6 +28,46 @@ function createPedidoController(pedidoService) {
         return res.status(201).json({
           message: "Pedido registrado correctamente",
           data: creado,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+
+    async editar(req, res, next) {
+      try {
+        const actualizado = await pedidoService.editarPedido(req.params.id, req.body || {});
+        return res.status(200).json({
+          message: "Pedido actualizado correctamente",
+          data: actualizado,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+
+    async cancelar(req, res, next) {
+      try {
+        const cancelado = await pedidoService.cancelarPedido(req.params.id, req.user);
+        return res.status(200).json({
+          message: "Pedido cancelado correctamente",
+          data: cancelado,
+        });
+      } catch (err) {
+        return next(err);
+      }
+    },
+
+    async avanzarEstado(req, res, next) {
+      try {
+        const actualizado = await cocinaService.avanzarEstadoPedido(
+          req.params.id,
+          req.body ? req.body.estado : undefined,
+          req.user
+        );
+        return res.status(200).json({
+          message: "Estado del pedido actualizado correctamente",
+          data: actualizado,
         });
       } catch (err) {
         return next(err);
