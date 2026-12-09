@@ -261,3 +261,79 @@ test("HU-03 & RN-06: Administrador crea, valida duplicado 409, edita y desactiva
     .send({ correo: "valentina@elrincondelsazon.co", password: "Password123!" });
   assert.equal(blockedLogin.status, 401);
 });
+
+test("Seguridad JWT: POST /api/auth/logout revoca el token e impide su reutilización (401)", async () => {
+  const app = buildTestApp();
+  const loginRes = await request(app)
+    .post("/api/auth/login")
+    .send({ correo: "admin@elrincondelsazon.co", password: "Sazon2026!" });
+  assert.equal(loginRes.status, 200);
+  const firstToken = loginRes.body.token;
+
+  const logoutRes = await request(app)
+    .post("/api/auth/logout")
+    .set("Authorization", `Bearer ${firstToken}`);
+  assert.equal(logoutRes.status, 200);
+  assert.equal(logoutRes.body.revoked, true);
+
+  // El token revocado debe ser rechazado inmediatamente en cualquier endpoint protegido
+  const reusedMe = await request(app)
+    .get("/api/auth/me")
+    .set("Authorization", `Bearer ${firstToken}`);
+  assert.equal(reusedMe.status, 401);
+  assert.match(reusedMe.body.message, /revocada/i);
+
+  const reusedUsers = await request(app)
+    .get("/api/usuarios")
+    .set("Authorization", `Bearer ${firstToken}`);
+  assert.equal(reusedUsers.status, 401);
+
+  // Un nuevo inicio de sesión emite un jti distinto y opera con normalidad
+  const secondLogin = await request(app)
+    .post("/api/auth/login")
+    .send({ correo: "admin@elrincondelsazon.co", password: "Sazon2026!" });
+  assert.equal(secondLogin.status, 200);
+  assert.notEqual(secondLogin.body.token, firstToken);
+
+  const validMe = await request(app)
+    .get("/api/auth/me")
+    .set("Authorization", `Bearer ${secondLogin.body.token}`);
+  assert.equal(validMe.status, 200);
+});
+
+test("Seguridad Login: bloquea fuerza bruta con 429 y Retry-After tras 5 intentos fallidos", async () => {
+  let fakeNow = 1_700_000_000_000;
+  const usuarioRepository = createInMemoryUsuarioRepository();
+  const app = createApp({
+    checkDb: async () => true,
+    usuarioRepository,
+    loginRateLimit: {
+      maxAttempts: 5,
+      windowMs: 15 * 60 * 1000,
+      nowProvider: () => fakeNow,
+    },
+  });
+
+  for (let i = 0; i < 5; i += 1) {
+    const failRes = await request(app)
+      .post("/api/auth/login")
+      .send({ correo: "mesero@elrincondelsazon.co", password: "clave_erronea" });
+    assert.equal(failRes.status, 401);
+  }
+
+  // 6.º intento bloqueado incluso con la contraseña correcta hasta vencer la ventana
+  const blockedRes = await request(app)
+    .post("/api/auth/login")
+    .send({ correo: "mesero@elrincondelsazon.co", password: "Sazon2026!" });
+  assert.equal(blockedRes.status, 429);
+  assert.equal(blockedRes.body.code, "TOO_MANY_REQUESTS");
+  assert.ok(Number(blockedRes.headers["retry-after"]) > 0);
+  assert.equal(blockedRes.headers["x-ratelimit-remaining"], "0");
+
+  // Avanzar el reloj más allá de la ventana de 15 minutos permite autenticar nuevamente
+  fakeNow += 15 * 60 * 1000 + 1000;
+  const okAfterWindow = await request(app)
+    .post("/api/auth/login")
+    .send({ correo: "mesero@elrincondelsazon.co", password: "Sazon2026!" });
+  assert.equal(okAfterWindow.status, 200);
+});

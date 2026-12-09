@@ -14,6 +14,10 @@ const { MySQLProductoRepository } = require("../repositories/mysqlProducto.repos
 const { MySQLMesaRepository } = require("../repositories/mysqlMesa.repository");
 const { MySQLPedidoRepository } = require("../repositories/mysqlPedido.repository");
 const { MySQLReporteRepository } = require("../repositories/mysqlReporte.repository");
+const {
+  MySQLTokenRevocationRepository,
+  InMemoryTokenRevocationRepository,
+} = require("../repositories/mysqlTokenRevocation.repository");
 const { AuthService } = require("../services/auth.service");
 const { UsuarioService } = require("../services/usuario.service");
 const { CategoriaService } = require("../services/categoria.service");
@@ -23,18 +27,25 @@ const { PedidoService } = require("../services/pedido.service");
 const { CocinaService } = require("../services/cocina.service");
 const { ReporteService } = require("../services/reporte.service");
 const { createAuthenticateJWT } = require("../middlewares/auth.middleware");
+const { createLoginRateLimiter } = require("../middlewares/loginRateLimiter");
 
 function createApiRouter(options = {}) {
   const router = Router();
 
   const usuarioRepository = options.usuarioRepository || new MySQLUsuarioRepository();
+  const tokenRevocationRepository =
+    options.tokenRevocationRepository ||
+    (options.usuarioRepository
+      ? new InMemoryTokenRevocationRepository()
+      : new MySQLTokenRevocationRepository());
   const categoriaRepository = options.categoriaRepository || new MySQLCategoriaRepository();
   const productoRepository = options.productoRepository || new MySQLProductoRepository();
   const mesaRepository = options.mesaRepository || new MySQLMesaRepository();
   const pedidoRepository = options.pedidoRepository || new MySQLPedidoRepository();
   const reporteRepository = options.reporteRepository || new MySQLReporteRepository();
 
-  const authService = options.authService || new AuthService(usuarioRepository);
+  const authService =
+    options.authService || new AuthService(usuarioRepository, undefined, tokenRevocationRepository);
   const usuarioService = options.usuarioService || new UsuarioService(usuarioRepository);
   const categoriaService = options.categoriaService || new CategoriaService(categoriaRepository);
   const productoService =
@@ -47,9 +58,11 @@ function createApiRouter(options = {}) {
   const reporteService = options.reporteService || new ReporteService(reporteRepository);
 
   const authenticateJWT = options.authenticateJWT || createAuthenticateJWT(authService);
+  const loginRateLimiter =
+    options.loginRateLimiter || createLoginRateLimiter(options.loginRateLimit);
 
   router.use(createHealthRouter(options));
-  router.use("/auth", createAuthRouter({ authService, authenticateJWT }));
+  router.use("/auth", createAuthRouter({ authService, authenticateJWT, loginRateLimiter }));
   router.use("/usuarios", createUsuarioRouter({ usuarioService, authenticateJWT }));
   router.use("/categorias", createCategoriaRouter({ categoriaService, authenticateJWT }));
   router.use("/productos", createProductoRouter({ productoService, authenticateJWT }));

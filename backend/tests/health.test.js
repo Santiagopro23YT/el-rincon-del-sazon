@@ -2,8 +2,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const request = require("supertest");
 
-const { createApp, isOriginAllowed } = require("../src/app");
+const { createApp, isOriginAllowed, parseAllowedOrigins } = require("../src/app");
 const { buildPoolConfig } = require("../src/config/db");
+const { resolveJwtSecret, DEV_JWT_FALLBACK } = require("../src/config/env");
 const { normalizeError } = require("../src/middlewares/errorHandler");
 const AppError = require("../src/errors/AppError");
 
@@ -108,16 +109,53 @@ test("GET / retorna estado de bienvenida del servicio para despliegues cloud", a
   assert.equal(res.body.health, "/api/health");
 });
 
-test("isOriginAllowed normaliza barras finales y soporta previews wildcard de Vercel", () => {
+test("isOriginAllowed aplica lista blanca exacta y rechaza comodines inseguros (* y *.vercel.app)", () => {
   const allowed = [
     "http://localhost:5173/",
     "https://el-rincon-del-sazon.vercel.app/",
     "https://*.vercel.app",
+    "*",
   ];
 
+  assert.deepEqual(parseAllowedOrigins(allowed), [
+    "http://localhost:5173",
+    "https://el-rincon-del-sazon.vercel.app",
+  ]);
   assert.equal(isOriginAllowed(undefined, allowed), true);
   assert.equal(isOriginAllowed("http://localhost:5173", allowed), true);
   assert.equal(isOriginAllowed("https://el-rincon-del-sazon.vercel.app", allowed), true);
-  assert.equal(isOriginAllowed("https://el-rincon-preview-123.vercel.app", allowed), true);
+  assert.equal(isOriginAllowed("https://atacante.vercel.app", allowed), false);
   assert.equal(isOriginAllowed("https://malicioso.ejemplo.com", allowed), false);
+});
+
+test("CORS HTTP solo emite Access-Control-Allow-Origin para orígenes explícitos permitidos", async () => {
+  const app = createApp({
+    checkDb: async () => true,
+    corsOrigin: "https://el-rincon-del-sazon.vercel.app",
+  });
+
+  const allowedRes = await request(app)
+    .get("/api/health")
+    .set("Origin", "https://el-rincon-del-sazon.vercel.app");
+  assert.equal(allowedRes.status, 200);
+  assert.equal(
+    allowedRes.headers["access-control-allow-origin"],
+    "https://el-rincon-del-sazon.vercel.app"
+  );
+
+  const blockedRes = await request(app)
+    .get("/api/health")
+    .set("Origin", "https://sitio-externo.vercel.app");
+  assert.equal(blockedRes.status, 200);
+  assert.equal(blockedRes.headers["access-control-allow-origin"], undefined);
+});
+
+test("resolveJwtSecret exige secreto fuerte >= 32 caracteres en producción y rechaza valores por defecto", () => {
+  assert.throws(() => resolveJwtSecret("", "production"), /obligatorio/i);
+  assert.throws(() => resolveJwtSecret("secreto_corto_123", "production"), /al menos 32/i);
+  assert.throws(() => resolveJwtSecret(DEV_JWT_FALLBACK, "production"), /valor por defecto/i);
+
+  const strongSecret = "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6";
+  assert.equal(resolveJwtSecret(strongSecret, "production"), strongSecret);
+  assert.equal(resolveJwtSecret("", "development"), DEV_JWT_FALLBACK);
 });

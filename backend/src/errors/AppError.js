@@ -28,6 +28,10 @@ class AppError extends Error {
   static conflict(message = "Conflicto con el estado actual del recurso", details = null) {
     return new AppError(message, 409, "CONFLICT", details);
   }
+
+  static tooManyRequests(message = "Demasiadas solicitudes. Intente nuevamente más tarde", details = null) {
+    return new AppError(message, 429, "TOO_MANY_REQUESTS", details);
+  }
 }
 
 module.exports = AppError;

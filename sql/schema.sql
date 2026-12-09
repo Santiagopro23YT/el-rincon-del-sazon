@@ -153,3 +153,20 @@ CREATE TABLE IF NOT EXISTS detalle_pedidos (
   INDEX idx_detalle_pedido (id_pedido),
   INDEX idx_detalle_producto (id_producto)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ------------------------------------------------------------------------------
+-- 8. Tabla: revoked_tokens (revocación persistente de sesiones JWT en logout)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS revoked_tokens (
+  jti VARCHAR(64) NOT NULL,
+  id_usuario INT NOT NULL,
+  expira_en DATETIME NOT NULL,
+  revocado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT pk_revoked_tokens PRIMARY KEY (jti),
+  CONSTRAINT fk_revoked_tokens_usuario FOREIGN KEY (id_usuario)
+    REFERENCES usuarios (id_usuario)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE,
+  INDEX idx_revoked_tokens_expira (expira_en),
+  INDEX idx_revoked_tokens_usuario (id_usuario)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
