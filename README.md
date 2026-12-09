@@ -66,6 +66,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **Cocina y Reportes (`05_kitchen_reports`):** [Tablero FIFO cocina (200)](evidences/tests/05_kitchen_reports/01_postman_cocina_comandas_fifo_200.png) · [Salto de estado RN-04 (409)](evidences/tests/05_kitchen_reports/02_postman_estado_salto_invalido_409.png) · [Reporte de ventas (200)](evidences/tests/05_kitchen_reports/03_postman_reporte_ventas_admin_200.png) · [Platos más solicitados RN-06 (200)](evidences/tests/05_kitchen_reports/04_postman_reporte_platos_admin_200.png)
   - **Colección automatizada Postman CLI (`postman/`):** [El_Rincon_del_Sazon.postman_collection.json](evidences/tests/postman/El_Rincon_del_Sazon.postman_collection.json) (38 peticiones · 60/60 aserciones)
   - **Frontend Base (`06_frontend_base`):** [Vista escritorio 1440×900](evidences/tests/06_frontend_base/01_frontend_base_pc.png) · [Vista móvil 390×844](evidences/tests/06_frontend_base/02_frontend_base_movil.png)
+  - **UI Auth y Usuarios (`07_ui_auth_users`):** [Login PC](evidences/tests/07_ui_auth_users/01_login_pc.png) · [Login móvil](evidences/tests/07_ui_auth_users/02_login_movil.png) · [Usuarios Admin PC](evidences/tests/07_ui_auth_users/03_usuarios_admin_pc.png) · [Usuarios Admin móvil](evidences/tests/07_ui_auth_users/04_usuarios_admin_movil.png)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
