@@ -43,6 +43,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - [Informe de Avance — Semana 1](evidences/reports/Samuel_Ramirez_Informe_Semana_1.docx)
   - [Informe de Avance — Semana 2](evidences/reports/Samuel_Ramirez_Informe_Semana_2.docx)
   - [Informe de Avance — Semana 3](evidences/reports/Samuel_Ramirez_Informe_Semana_3.docx)
+  - [Informe de Avance — Semana 4 y Cierre MVP](evidences/reports/Samuel_Ramirez_Informe_Semana_4.docx)
 - [Especificación de Requisitos de Software (SRS)](evidences/documentation/SRS_El_Rincon_del_Sazon.docx)
 - [Historias de Usuario y Product Backlog](evidences/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx)
 - [Documentación Técnica de la API REST (Word APA 7)](evidences/documentation/Documentacion_API_El_Rincon_del_Sazon.docx) · [Referencia rápida (Markdown)](docs/API.md)
