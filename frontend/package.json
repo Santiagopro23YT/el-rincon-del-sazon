@@ -1,0 +1,25 @@
+{
+  "name": "el-rincon-del-sazon-frontend",
+  "private": true,
+  "version": "0.3.2",
+  "type": "module",
+  "description": "Interfaz web responsive para El Rincón del Sazón (React + Vite + Tailwind CSS)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host --port 5173"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.5",
+    "sonner": "^2.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.6",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.6",
+    "vite": "^6.1.0"
+  }
+}
