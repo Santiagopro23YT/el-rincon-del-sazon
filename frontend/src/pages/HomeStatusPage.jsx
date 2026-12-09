@@ -30,7 +30,7 @@ const MODULES = [
     description: "Categorías, platos tradicionales, precios en COP y cambio rápido de disponibilidad.",
     icon: UtensilsCrossed,
     accent: "bg-sage-soft text-sage",
-    step: "Paso 3",
+    step: "Activo",
   },
   {
     to: "/cocina",
