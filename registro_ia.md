@@ -16,6 +16,7 @@ Documentación transversal del uso de herramientas de Inteligencia Artificial du
 | **Automatización documental** | Python (`python-docx`, `Pillow`, `pypdfium2`) + Microsoft Word | Construcción de documentos Word bajo normas APA 7 y Arial 12, actualización automática de tablas de contenido en Word e inspección visual página por página. |
 | **Modelado de diagramas** | Generación y validación XML `.drawio` + `app.diagrams.net` | Diseño de MER, casos de uso y diagramas de clases sobre plantillas base suministradas por el aprendiz, con revisión y exportación manual a `.png`. |
 | **Control de versiones** | Git + GitHub CLI (`gh`) | Ejecución supervisada del flujo de ramas y 3 Pull Requests (`<rama>` → `dev` → `qa` → `main`) bajo Conventional Commits. |
+| **Despliegue Cloud** | **Vercel CLI (`68.9.0`)** + **TiDB Cloud Serverless** | Inicialización de base de datos MySQL gestionada sobre TLS 1.2 (`db:init`), despliegue de backend Express y frontend Vite en producción, diagnóstico y corrección de `Root Directory` en proyectos monorepo. |
 
 ## 2. Uso de IA durante la Semana 1 (Sprint 1 — Análisis y diseño)
 
@@ -81,18 +82,36 @@ A continuación se documentan los prompts más relevantes que guiaron el trabajo
 3. **Pruebas de integración full-stack y preparación Vercel (`v0.3.7`):** implementación de pruebas unitarias y E2E contra el stack completo, auditoría de cero errores en consola y validación de compilación limpia de producción.
 4. **Cierre documental e Informe de Avance Semana 3 (`v0.4.0`):** actualización de `registro_ia.md`, `README.md` y `CHANGELOG.md`, junto con la generación y revisión visual en PDF de `Samuel_Ramirez_Informe_Semana_3.docx`.
 
-## 8. Compromiso de uso responsable y dominio técnico
+## 8. Uso de IA durante la Semana 4 (Sprint 4 — Pruebas, despliegue MVP y cierre)
+
+| Entregable | Cómo se utilizó el agente de IA | Validación y ajustes del aprendiz |
+|---|---|---|
+| **Regresión integral y auditoría de usabilidad (`v0.4.1`)** | Ejecución automatizada de las 3 capas (`19/19` backend, `38/38` Postman CLI / `60/60` aserciones, `10/10` unitarias frontend, `6/6` E2E) más auditoría Playwright CLI en `21` combinaciones ruta×viewport (`1440×900`, `768×1024`, `390×844`) y estrés UI móvil (`evidences/tests/12_usability_functional/`). | Revisión de capturas en tablet, móvil y escritorio confirmando `0` desbordamientos y detección de mejoras de accesibilidad y CORS. |
+| **Pulido MVP y preparación cloud (`v0.4.2`)** | Corrección de `aria-pressed` y etiqueta desambiguada en `LoginPage.jsx`, habilitación de `trust proxy`, `GET /` y soporte CORS wildcard (`https://*.vercel.app`) en `backend/src/app.js` (+2 pruebas, `21/21`), y creación de `backend/scripts/init-cloud-db.js` (`db:init`). | Validación de las `21/21` pruebas backend, `10/10` unitarias frontend y compilación limpia `vite build` (`4.08 s`). |
+| **Plan y Reporte de Pruebas APA 7 (`v0.4.3`)** | Generación de `evidences/documentation/Plan_y_Reporte_de_Pruebas_El_Rincon_del_Sazon.docx` (9 páginas auditadas en PDF, Arial 12, TOC nativa actualizada en Word, matriz `RF-01`–`RF-12` y `RN-01`–`RN-06` y 4 capturas de usabilidad). | Revisión visual página a página eliminando notas huérfanas y verificando trazabilidad total. |
+| **Despliegue MVP en TiDB Cloud + Vercel (`v0.4.4`)** | Ejecución de `db:init` sobre TiDB Cloud Serverless (`7` tablas TLS 1.2), despliegue de `el-rincon-del-sazon-api` y `el-rincon-del-sazon` en Vercel, verificación en vivo con Playwright CLI (`Conectado (production)`, `0` errores) y captura de `evidences/tests/13_production_vercel/`. | Provisión de credenciales TiDB Cloud y sesión Vercel CLI por parte del aprendiz; solicitud de verificación adicional de Vercel que detectó y corrigió el ajuste de `Root Directory` (`backend` y `frontend`) para habilitar autodespliegue continuo desde GitHub. |
+| **Guía de Sustentación y Cambios en Vivo (`v0.4.5`)** | Redacción de `docs/SUSTENTACION.md` con guion de demostración (6–8 min), tabla exacta de archivos para cambios en vivo (regla #7) y respuestas técnicas de la rúbrica. | Validación de coherencia con la arquitectura implementada y el MVP en producción. |
+| **Cierre documental e Informe Semana 4 (`v1.0.0`)** | Actualización final de `docs/DESPLIEGUE.md`, `registro_ia.md`, `README.md` y `CHANGELOG.md` (`v1.0.0`), y generación de `evidences/reports/Samuel_Ramirez_Informe_Semana_4.docx` auditado en PDF incluyendo la corrección de `Root Directory` en Vercel. | Revisión final del informe y verificación del autodespliegue automático en verde en Vercel tras el cierre en `main`. |
+
+## 9. Prompts principales utilizados en la Semana 4
+
+1. **Planificación del Sprint 4:** organización en 6 pasos cubriendo pruebas funcionales/usabilidad, correcciones, reporte formal de pruebas, despliegue real en TiDB Cloud + Vercel, guía de sustentación y cierre `v1.0.0`.
+2. **Pruebas integrales, pulido y reporte de calidad (`v0.4.1`–`v0.4.3`):** ejecución de regresión multi-capa, estrés de UI con datos extremos, ajustes de accesibilidad/CORS y generación de `Plan_y_Reporte_de_Pruebas_El_Rincon_del_Sazon.docx`.
+3. **Despliegue real en TiDB Cloud + Vercel y diagnóstico de autodespliegue (`v0.4.4`):** inicialización SQL sobre TLS 1.2, publicación de backend y frontend vía Vercel CLI, verificación en vivo del estado de producción y corrección de `Root Directory` (`backend`/`frontend`) solicitada tras auditoría de estado.
+4. **Guía de sustentación y cierre final del proyecto (`v0.4.5`–`v1.0.0`):** creación de `docs/SUSTENTACION.md`, actualización integral de documentación con el ajuste de Vercel y generación del informe final `Samuel_Ramirez_Informe_Semana_4.docx`.
+
+## 10. Compromiso de uso responsable y dominio técnico
 
 - Todo entregable generado con asistencia del agente fue revisado, validado y ajustado bajo el criterio del aprendiz antes de su publicación en `main`.
-- Ningún token privado (claves de Penpot MCP, API keys de Postman CLI, credenciales de GitHub o secretos `.env`) se almacena dentro del repositorio Git.
-- En el prototipo, base de datos semilla, interfaz web y documentación se utilizan únicamente datos ficticios.
-- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL, frontend React/Tailwind y pruebas para sustentarla y realizar ajustes en vivo.
+- Ningún token privado (claves de Penpot MCP, API keys de Postman CLI, credenciales de TiDB Cloud, tokens de Vercel o secretos `.env`) se almacena dentro del repositorio Git.
+- En el prototipo, base de datos semilla, interfaz web, despliegue MVP y documentación se utilizan únicamente datos ficticios.
+- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL, frontend React/Tailwind, despliegue en Vercel/TiDB Cloud y pruebas para sustentarla y realizar modificaciones en vivo.
 
-## 9. Seguimiento para próximos sprints
+## 11. Estado final del registro de IA por sprint
 
 | Sprint | Estado del registro de IA |
 |---|---|
 | **Semana 1 — Análisis y diseño** | Documentado y completado. |
 | **Semana 2 — Backend y base de datos** | Documentado y completado. |
 | **Semana 3 — Frontend e integración** | Documentado y completado. |
-| **Semana 4 — Pruebas y despliegue** | Pendiente (se documentarán prompts de pruebas funcionales/usabilidad, despliegue MVP en Vercel + TiDB Cloud y sustentación final). |
+| **Semana 4 — Pruebas y despliegue** | Documentado y completado. |

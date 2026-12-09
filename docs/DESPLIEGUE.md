@@ -65,7 +65,20 @@ npm --prefix backend run db:init
 
 El script `backend/scripts/init-cloud-db.js` ejecuta de forma idempotente `sql/schema.sql` y `sql/seed.sql` sobre TLS 1.2 creando las 7 tablas normalizadas y los datos ficticios de demostración.
 
-## 5. Ejecución local con Docker Compose
+## 5. Configuración de monorepo (`Root Directory`) para autodespliegue continuo
+
+Debido a que el repositorio agrupa `backend/` y `frontend/` en un mismo repositorio GitHub (monorepo), al enlazar ambos proyectos con Vercel CLI la configuración inicial de Git dejó `Root Directory: .`, lo que ocasionaba fallos en los autodespliegues disparados desde GitHub (`Error: [BUILD_FAILED]`) aun cuando los despliegues manuales por CLI estaban activos.
+
+Se diagnosticó mediante `vercel ls` y `vercel project inspect` y se corrigió asignando explícitamente el directorio raíz de cada proyecto en Vercel mediante la API de Vercel CLI:
+
+```bash
+vercel api /v9/projects/el-rincon-del-sazon-api -X PATCH -f rootDirectory=backend
+vercel api /v9/projects/el-rincon-del-sazon -X PATCH -f rootDirectory=frontend
+```
+
+Con este ajuste, cada Pull Request integrado en `main` recompila y publica automáticamente ambos servicios sin intervención manual.
+
+## 6. Ejecución local con Docker Compose
 
 ```bash
 docker compose up -d --build
