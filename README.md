@@ -48,6 +48,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 - [Documentación Técnica de la API REST (Word APA 7)](evidences/documentation/Documentacion_API_El_Rincon_del_Sazon.docx) · [Referencia rápida (Markdown)](docs/API.md)
 - [Plan y Reporte de Pruebas Funcionales y de Usabilidad (Word APA 7)](evidences/documentation/Plan_y_Reporte_de_Pruebas_El_Rincon_del_Sazon.docx)
 - [Guía de despliegue MVP (Vercel + TiDB Cloud + Docker)](docs/DESPLIEGUE.md)
+- [Guía de sustentación y modificaciones en vivo](docs/SUSTENTACION.md)
 - **Base de datos y contenedores:** [Esquema MySQL (`sql/schema.sql`)](sql/schema.sql) · [Datos semilla (`sql/seed.sql`)](sql/seed.sql) · [Docker Compose (`docker-compose.yml`)](docker-compose.yml) · [Plantilla de entorno (`.env.example`)](.env.example)
 - [Modelo Entidad-Relación (MER — imagen)](evidences/mer/png/MER.png) · [Editable draw.io](evidences/mer/draw/MER.drawio)
 - **Diagramas de casos de uso (UML 2.5):**
