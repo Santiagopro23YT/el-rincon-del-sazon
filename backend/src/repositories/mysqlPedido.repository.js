@@ -114,6 +114,31 @@ class MySQLPedidoRepository {
     return rows.map((row) => mapPedidoRow(row, detallesMap.get(row.id_pedido) || []));
   }
 
+  // Tablero FIFO de cocina (HU-10): solo pedidos activos ordenados del más antiguo al más reciente
+  async listarComandasCocina({ estado = null } = {}) {
+    const params = [];
+    let whereClause = "WHERE p.estado IN ('pendiente', 'en_preparacion', 'listo')";
+
+    if (estado !== null && estado !== undefined) {
+      whereClause = "WHERE p.estado = ?";
+      params.push(estado);
+    }
+
+    const [rows] = await this.pool.execute(
+      `${SELECT_PEDIDO_BASE}
+       ${whereClause}
+       ORDER BY p.creado_en ASC, p.id_pedido ASC`,
+      params
+    );
+
+    if (rows.length === 0) {
+      return [];
+    }
+
+    const detallesMap = await this.listarDetallesPorPedidos(rows.map((r) => r.id_pedido));
+    return rows.map((row) => mapPedidoRow(row, detallesMap.get(row.id_pedido) || []));
+  }
+
   async buscarPorId(idPedido) {
     const [rows] = await this.pool.execute(
       `${SELECT_PEDIDO_BASE}
@@ -174,6 +199,128 @@ class MySQLPedidoRepository {
         `UPDATE mesas SET estado = 'ocupada' WHERE id_mesa = ?`,
         [idMesa]
       );
+
+      await conn.commit();
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
+
+    return this.buscarPorId(idPedido);
+  }
+
+  async actualizarConTransaccion(idPedido, { observaciones, total, items }) {
+    const conn = await this.pool.getConnection();
+
+    try {
+      await conn.beginTransaction();
+
+      const [rows] = await conn.execute(
+        `SELECT id_pedido, estado FROM pedidos WHERE id_pedido = ? FOR UPDATE`,
+        [idPedido]
+      );
+      if (!rows[0]) {
+        throw AppError.notFound("Pedido no encontrado");
+      }
+      if (rows[0].estado !== "pendiente") {
+        throw AppError.conflict("Solo se pueden modificar pedidos en estado pendiente");
+      }
+
+      if (items !== undefined) {
+        await conn.execute(`DELETE FROM detalle_pedidos WHERE id_pedido = ?`, [idPedido]);
+
+        for (const item of items) {
+          await conn.execute(
+            `INSERT INTO detalle_pedidos (id_pedido, id_producto, cantidad, precio_unitario, subtotal, notas)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [
+              idPedido,
+              item.idProducto,
+              item.cantidad,
+              item.precioUnitario,
+              item.subtotal,
+              item.notas || null,
+            ]
+          );
+        }
+      }
+
+      const fields = [];
+      const params = [];
+
+      if (observaciones !== undefined) {
+        fields.push("observaciones = ?");
+        params.push(observaciones);
+      }
+      if (total !== undefined) {
+        fields.push("total = ?");
+        params.push(total);
+      }
+
+      if (fields.length > 0) {
+        params.push(idPedido);
+        await conn.execute(
+          `UPDATE pedidos SET ${fields.join(", ")} WHERE id_pedido = ?`,
+          params
+        );
+      }
+
+      await conn.commit();
+    } catch (err) {
+      await conn.rollback();
+      throw err;
+    } finally {
+      conn.release();
+    }
+
+    return this.buscarPorId(idPedido);
+  }
+
+  async cambiarEstadoConTransaccion(
+    idPedido,
+    nuevoEstado,
+    { liberarMesaSiSinActivos = false } = {}
+  ) {
+    const conn = await this.pool.getConnection();
+
+    try {
+      await conn.beginTransaction();
+
+      const [rows] = await conn.execute(
+        `SELECT id_pedido, id_mesa, estado FROM pedidos WHERE id_pedido = ? FOR UPDATE`,
+        [idPedido]
+      );
+      if (!rows[0]) {
+        throw AppError.notFound("Pedido no encontrado");
+      }
+
+      const idMesa = rows[0].id_mesa;
+
+      await conn.execute(
+        `UPDATE pedidos SET estado = ? WHERE id_pedido = ?`,
+        [nuevoEstado, idPedido]
+      );
+
+      // RN-05: al entregar o cancelar el último pedido activo de una mesa, se libera automáticamente
+      if (liberarMesaSiSinActivos) {
+        await conn.execute(`SELECT id_mesa FROM mesas WHERE id_mesa = ? FOR UPDATE`, [idMesa]);
+        const [activosRows] = await conn.execute(
+          `SELECT COUNT(*) AS total
+           FROM pedidos
+           WHERE id_mesa = ?
+             AND estado IN ('pendiente', 'en_preparacion', 'listo')`,
+          [idMesa]
+        );
+        const restantes = Number(activosRows[0]?.total || 0);
+        if (restantes === 0) {
+          await conn.execute(
+            `UPDATE mesas SET estado = 'disponible' WHERE id_mesa = ?`,
+            [idMesa]
+          );
+        }
+      }
 
       await conn.commit();
     } catch (err) {
