@@ -4,13 +4,19 @@ const { createAuthRouter } = require("./auth.routes");
 const { createUsuarioRouter } = require("./usuario.routes");
 const { createCategoriaRouter } = require("./categoria.routes");
 const { createProductoRouter } = require("./producto.routes");
+const { createMesaRouter } = require("./mesa.routes");
+const { createPedidoRouter } = require("./pedido.routes");
 const { MySQLUsuarioRepository } = require("../repositories/mysqlUsuario.repository");
 const { MySQLCategoriaRepository } = require("../repositories/mysqlCategoria.repository");
 const { MySQLProductoRepository } = require("../repositories/mysqlProducto.repository");
+const { MySQLMesaRepository } = require("../repositories/mysqlMesa.repository");
+const { MySQLPedidoRepository } = require("../repositories/mysqlPedido.repository");
 const { AuthService } = require("../services/auth.service");
 const { UsuarioService } = require("../services/usuario.service");
 const { CategoriaService } = require("../services/categoria.service");
 const { ProductoService } = require("../services/producto.service");
+const { MesaService } = require("../services/mesa.service");
+const { PedidoService } = require("../services/pedido.service");
 const { createAuthenticateJWT } = require("../middlewares/auth.middleware");
 
 function createApiRouter(options = {}) {
@@ -19,12 +25,18 @@ function createApiRouter(options = {}) {
   const usuarioRepository = options.usuarioRepository || new MySQLUsuarioRepository();
   const categoriaRepository = options.categoriaRepository || new MySQLCategoriaRepository();
   const productoRepository = options.productoRepository || new MySQLProductoRepository();
+  const mesaRepository = options.mesaRepository || new MySQLMesaRepository();
+  const pedidoRepository = options.pedidoRepository || new MySQLPedidoRepository();
 
   const authService = options.authService || new AuthService(usuarioRepository);
   const usuarioService = options.usuarioService || new UsuarioService(usuarioRepository);
   const categoriaService = options.categoriaService || new CategoriaService(categoriaRepository);
   const productoService =
     options.productoService || new ProductoService(productoRepository, categoriaRepository);
+  const mesaService = options.mesaService || new MesaService(mesaRepository);
+  const pedidoService =
+    options.pedidoService ||
+    new PedidoService(pedidoRepository, mesaRepository, productoRepository);
 
   const authenticateJWT = options.authenticateJWT || createAuthenticateJWT(authService);
 
@@ -33,6 +45,8 @@ function createApiRouter(options = {}) {
   router.use("/usuarios", createUsuarioRouter({ usuarioService, authenticateJWT }));
   router.use("/categorias", createCategoriaRouter({ categoriaService, authenticateJWT }));
   router.use("/productos", createProductoRouter({ productoService, authenticateJWT }));
+  router.use("/mesas", createMesaRouter({ mesaService, authenticateJWT }));
+  router.use("/pedidos", createPedidoRouter({ pedidoService, authenticateJWT }));
 
   return router;
 }
