@@ -5,6 +5,7 @@ import { RequireAuth, RequireRoles } from "./components/auth/ProtectedRoute";
 import AppShell from "./components/layout/AppShell";
 import HomeStatusPage from "./pages/HomeStatusPage";
 import LoginPage from "./pages/LoginPage";
+import MenuPage from "./pages/MenuPage";
 import ModulePlaceholder from "./pages/ModulePlaceholder";
 import UsuariosPage from "./pages/UsuariosPage";
 
@@ -44,16 +45,7 @@ export default function App() {
                 />
               }
             />
-            <Route
-              path="menu"
-              element={
-                <ModulePlaceholder
-                  title="Gestión del Menú"
-                  subtitle="Catálogo filtrable de platos, CRUD de categorías/productos y cambio rápido de disponibilidad."
-                  nextStep="Paso 3"
-                />
-              }
-            />
+            <Route path="menu" element={<MenuPage />} />
             <Route
               path="cocina"
               element={
