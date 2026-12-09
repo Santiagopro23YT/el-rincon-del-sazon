@@ -22,7 +22,7 @@ const MODULES = [
     description: "Control del salón, toma transaccional de comandas y cálculo de totales en servidor.",
     icon: LayoutGrid,
     accent: "bg-terracotta-soft text-terracotta",
-    step: "Paso 4",
+    step: "Activo",
   },
   {
     to: "/menu",
