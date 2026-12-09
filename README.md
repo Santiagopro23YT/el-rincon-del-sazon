@@ -70,6 +70,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **UI Gestión del Menú (`08_ui_menu`):** [Menú Admin PC](evidences/tests/08_ui_menu/01_menu_admin_pc.png) · [Menú Admin móvil](evidences/tests/08_ui_menu/02_menu_admin_movil.png) · [Carta Mesero solo lectura PC](evidences/tests/08_ui_menu/03_menu_mesero_pc.png)
   - **UI Mesas y Pedidos (`09_ui_tables_orders`):** [Constructor de comanda PC](evidences/tests/09_ui_tables_orders/01_constructor_comanda_pc.png) · [Salón y pedidos PC](evidences/tests/09_ui_tables_orders/02_mesas_pedidos_pc.png) · [Salón móvil](evidences/tests/09_ui_tables_orders/03_mesas_pedidos_movil.png)
   - **UI Cocina FIFO y Reportes (`10_ui_kitchen_reports`):** [Tablero FIFO Cocina PC](evidences/tests/10_ui_kitchen_reports/01_cocina_fifo_pc.png) · [Tablero FIFO Cocina móvil](evidences/tests/10_ui_kitchen_reports/02_cocina_fifo_movil.png) · [Reportes Admin PC](evidences/tests/10_ui_kitchen_reports/03_reportes_admin_pc.png) · [Reportes Admin móvil](evidences/tests/10_ui_kitchen_reports/04_reportes_admin_movil.png)
+  - **Integración Frontend Full-Stack (`11_frontend_integration`):** [Panel de Inicio — 5 módulos activos PC](evidences/tests/11_frontend_integration/01_panel_inicio_modulos_activos_pc.png) · Suite `frontend/tests/` (`10/10` unitarias · `6/6` E2E full-stack · `0` errores de consola)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
