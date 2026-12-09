@@ -38,7 +38,7 @@ const MODULES = [
     description: "Cola ordenada de comandas activas y avance secuencial de estados de preparación.",
     icon: ChefHat,
     accent: "bg-saffron-soft text-saffron",
-    step: "Paso 5",
+    step: "Activo",
   },
   {
     to: "/reportes",
@@ -46,7 +46,7 @@ const MODULES = [
     description: "Resumen de ventas entregadas, ticket promedio y ranking histórico de platos.",
     icon: BarChart3,
     accent: "bg-teal-soft text-teal",
-    step: "Paso 5",
+    step: "Activo",
   },
   {
     to: "/usuarios",
