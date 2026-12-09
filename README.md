@@ -41,6 +41,8 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - [Informe de Avance — Semana 1](evidences/reports/Samuel_Ramirez_Informe_Semana_1.docx)
 - [Especificación de Requisitos de Software (SRS)](evidences/documentation/SRS_El_Rincon_del_Sazon.docx)
 - [Historias de Usuario y Product Backlog](evidences/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx)
+- [Documentación Técnica de la API REST (Word APA 7)](evidences/documentation/Documentacion_API_El_Rincon_del_Sazon.docx) · [Referencia rápida (Markdown)](docs/API.md)
+- **Base de datos y contenedores:** [Esquema MySQL (`sql/schema.sql`)](sql/schema.sql) · [Datos semilla (`sql/seed.sql`)](sql/seed.sql) · [Docker Compose (`docker-compose.yml`)](docker-compose.yml) · [Plantilla de entorno (`.env.example`)](.env.example)
 - [Modelo Entidad-Relación (MER — imagen)](evidences/mer/png/MER.png) · [Editable draw.io](evidences/mer/draw/MER.drawio)
 - **Diagramas de casos de uso (UML 2.5):**
   - [CU-01 Autenticación y usuarios](evidences/useCases/png/CU01_Autenticacion_y_Usuarios.png) · [draw.io](evidences/useCases/draw/CU01_Autenticacion_y_Usuarios.drawio)
@@ -61,6 +63,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **Menú: Categorías y Productos (`03_menu`):** [Filtro de platos (200)](evidences/tests/03_menu/01_postman_productos_filtro_200.png) · [Precio inválido (400)](evidences/tests/03_menu/02_postman_producto_precio_invalido_400.png) · [Disponibilidad rápida (200)](evidences/tests/03_menu/03_postman_producto_disponibilidad_200.png)
   - **Mesas y Pedidos (`04_tables_orders`):** [Listado de mesas (200)](evidences/tests/04_tables_orders/01_postman_mesas_listado_200.png) · [Registro transaccional de pedido (201)](evidences/tests/04_tables_orders/02_postman_pedido_creado_201.png) · [Bloqueo RN-01 producto agotado (409)](evidences/tests/04_tables_orders/03_postman_pedido_producto_agotado_409.png)
   - **Cocina y Reportes (`05_kitchen_reports`):** [Tablero FIFO cocina (200)](evidences/tests/05_kitchen_reports/01_postman_cocina_comandas_fifo_200.png) · [Salto de estado RN-04 (409)](evidences/tests/05_kitchen_reports/02_postman_estado_salto_invalido_409.png) · [Reporte de ventas (200)](evidences/tests/05_kitchen_reports/03_postman_reporte_ventas_admin_200.png) · [Platos más solicitados RN-06 (200)](evidences/tests/05_kitchen_reports/04_postman_reporte_platos_admin_200.png)
+  - **Colección automatizada Postman CLI (`postman/`):** [El_Rincon_del_Sazon.postman_collection.json](evidences/tests/postman/El_Rincon_del_Sazon.postman_collection.json) (38 peticiones · 60/60 aserciones)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
