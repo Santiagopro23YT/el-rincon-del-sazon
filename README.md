@@ -68,6 +68,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **Frontend Base (`06_frontend_base`):** [Vista escritorio 1440×900](evidences/tests/06_frontend_base/01_frontend_base_pc.png) · [Vista móvil 390×844](evidences/tests/06_frontend_base/02_frontend_base_movil.png)
   - **UI Auth y Usuarios (`07_ui_auth_users`):** [Login PC](evidences/tests/07_ui_auth_users/01_login_pc.png) · [Login móvil](evidences/tests/07_ui_auth_users/02_login_movil.png) · [Usuarios Admin PC](evidences/tests/07_ui_auth_users/03_usuarios_admin_pc.png) · [Usuarios Admin móvil](evidences/tests/07_ui_auth_users/04_usuarios_admin_movil.png)
   - **UI Gestión del Menú (`08_ui_menu`):** [Menú Admin PC](evidences/tests/08_ui_menu/01_menu_admin_pc.png) · [Menú Admin móvil](evidences/tests/08_ui_menu/02_menu_admin_movil.png) · [Carta Mesero solo lectura PC](evidences/tests/08_ui_menu/03_menu_mesero_pc.png)
+  - **UI Mesas y Pedidos (`09_ui_tables_orders`):** [Constructor de comanda PC](evidences/tests/09_ui_tables_orders/01_constructor_comanda_pc.png) · [Salón y pedidos PC](evidences/tests/09_ui_tables_orders/02_mesas_pedidos_pc.png) · [Salón móvil](evidences/tests/09_ui_tables_orders/03_mesas_pedidos_movil.png)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)

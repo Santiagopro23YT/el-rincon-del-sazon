@@ -6,6 +6,7 @@ import AppShell from "./components/layout/AppShell";
 import HomeStatusPage from "./pages/HomeStatusPage";
 import LoginPage from "./pages/LoginPage";
 import MenuPage from "./pages/MenuPage";
+import MesasPedidosPage from "./pages/MesasPedidosPage";
 import ModulePlaceholder from "./pages/ModulePlaceholder";
 import UsuariosPage from "./pages/UsuariosPage";
 
@@ -35,16 +36,7 @@ export default function App() {
             }
           >
             <Route index element={<RoleHomeRedirect />} />
-            <Route
-              path="mesas"
-              element={
-                <ModulePlaceholder
-                  title="Salón de Mesas y Pedidos"
-                  subtitle="Mapa de mesas en tiempo real, toma de pedidos con validación RN-01/RN-02 y control de ocupación automática."
-                  nextStep="Paso 4"
-                />
-              }
-            />
+            <Route path="mesas" element={<MesasPedidosPage />} />
             <Route path="menu" element={<MenuPage />} />
             <Route
               path="cocina"
