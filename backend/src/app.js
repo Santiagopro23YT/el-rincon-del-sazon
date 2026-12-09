@@ -12,33 +12,43 @@ function normalizeOrigin(origin) {
     .replace(/\/+$/, "");
 }
 
+function parseAllowedOrigins(rawCorsOrigin = env.corsOrigin) {
+  const entries = Array.isArray(rawCorsOrigin)
+    ? rawCorsOrigin
+    : String(rawCorsOrigin || "").split(",");
+
+  const validOrigins = [];
+  for (const raw of entries) {
+    const clean = normalizeOrigin(raw);
+    if (!clean || clean.includes("*")) {
+      continue;
+    }
+    try {
+      const parsed = new URL(clean);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        validOrigins.push(parsed.origin.toLowerCase());
+      }
+    } catch (_err) {
+      // Ignora entradas mal formadas o comodines inseguros
+    }
+  }
+  return Array.from(new Set(validOrigins));
+}
+
 function isOriginAllowed(origin, allowedOrigins) {
   if (!origin) return true;
-  if (allowedOrigins.includes("*")) return true;
-  const clean = normalizeOrigin(origin);
-  return allowedOrigins.some((pattern) => {
-    const cleanPattern = normalizeOrigin(pattern);
-    if (!cleanPattern) return false;
-    if (cleanPattern === clean) return true;
-    if (cleanPattern.includes("*")) {
-      const escaped = cleanPattern
-        .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-        .replace(/\*/g, "[^/]+");
-      return new RegExp(`^${escaped}$`, "i").test(clean);
-    }
+  const strictList = parseAllowedOrigins(allowedOrigins);
+  if (strictList.length === 0) return false;
+  try {
+    const normalizedRequestOrigin = new URL(normalizeOrigin(origin)).origin.toLowerCase();
+    return strictList.includes(normalizedRequestOrigin);
+  } catch (_err) {
     return false;
-  });
+  }
 }
 
 function buildCorsOptions(rawCorsOrigin = env.corsOrigin) {
-  const allowedOrigins = String(rawCorsOrigin || "")
-    .split(",")
-    .map(normalizeOrigin)
-    .filter(Boolean);
-
-  if (allowedOrigins.includes("*")) {
-    return { origin: true, credentials: true };
-  }
+  const allowedOrigins = parseAllowedOrigins(rawCorsOrigin);
 
   return {
     origin(origin, callback) {
@@ -82,3 +92,4 @@ const app = createApp();
 module.exports = app;
 module.exports.createApp = createApp;
 module.exports.isOriginAllowed = isOriginAllowed;
+module.exports.parseAllowedOrigins = parseAllowedOrigins;

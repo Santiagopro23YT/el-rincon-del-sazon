@@ -19,9 +19,13 @@ function createAuthController(authService) {
       }
     },
 
-    logout(_req, res) {
-      const result = authService.cerrarSesion();
-      return res.status(200).json(result);
+    async logout(req, res, next) {
+      try {
+        const result = await authService.cerrarSesion(req.authToken);
+        return res.status(200).json(result);
+      } catch (err) {
+        return next(err);
+      }
     },
   };
 }

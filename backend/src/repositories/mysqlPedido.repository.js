@@ -153,7 +153,68 @@ class MySQLPedidoRepository {
     return mapPedidoRow(rows[0], detallesMap.get(rows[0].id_pedido) || []);
   }
 
-  async crearConTransaccion({ idUsuario, idMesa, observaciones = null, total, items }) {
+  async _validarYCalcularItemsEnTransaccion(conn, items) {
+    if (!Array.isArray(items) || items.length === 0) {
+      throw AppError.badRequest("El pedido debe incluir al menos un producto");
+    }
+
+    const idsUnicos = Array.from(
+      new Set(items.map((item) => Number(item.idProducto)))
+    ).sort((a, b) => a - b);
+
+    const placeholders = idsUnicos.map(() => "?").join(", ");
+    // Orden determinista + FOR UPDATE evita condiciones de carrera (RN-01/RN-02) y deadlocks
+    const [prodRows] = await conn.execute(
+      `SELECT p.id_producto, p.nombre, p.precio, p.disponible, p.activo,
+              c.activa AS categoria_activa
+       FROM productos p
+       INNER JOIN categorias c ON c.id_categoria = p.id_categoria
+       WHERE p.id_producto IN (${placeholders})
+       ORDER BY p.id_producto ASC
+       FOR UPDATE`,
+      idsUnicos
+    );
+
+    const prodMap = new Map(prodRows.map((row) => [Number(row.id_producto), row]));
+    const detallesValidados = [];
+
+    for (const item of items) {
+      const idProducto = Number(item.idProducto);
+      const cantidad = Number(item.cantidad);
+      const row = prodMap.get(idProducto);
+
+      if (!row) {
+        throw AppError.notFound(`Producto con ID ${idProducto} no encontrado`);
+      }
+      if (!Boolean(row.activo) || !Boolean(row.categoria_activa)) {
+        throw AppError.conflict(`El producto "${row.nombre}" no está activo en el menú`);
+      }
+      if (!Boolean(row.disponible)) {
+        throw AppError.conflict(
+          `El producto "${row.nombre}" se encuentra agotado y no puede agregarse al pedido`
+        );
+      }
+
+      const precioUnitario = Number(Number(row.precio).toFixed(2));
+      const subtotal = Number((precioUnitario * cantidad).toFixed(2));
+
+      detallesValidados.push({
+        idProducto,
+        cantidad,
+        precioUnitario,
+        subtotal,
+        notas: item.notas || null,
+      });
+    }
+
+    const totalCalculado = Number(
+      detallesValidados.reduce((acc, it) => acc + it.subtotal, 0).toFixed(2)
+    );
+
+    return { detallesValidados, totalCalculado };
+  }
+
+  async crearConTransaccion({ idUsuario, idMesa, observaciones = null, items }) {
     const conn = await this.pool.getConnection();
     let idPedido;
 
@@ -172,14 +233,18 @@ class MySQLPedidoRepository {
         throw AppError.conflict("La mesa seleccionada se encuentra inactiva");
       }
 
+      // RN-01 & RN-02: revalidar disponibilidad y recalcular precios dentro de la transacción FOR UPDATE
+      const { detallesValidados, totalCalculado } =
+        await this._validarYCalcularItemsEnTransaccion(conn, items);
+
       const [pedidoResult] = await conn.execute(
         `INSERT INTO pedidos (id_usuario, id_mesa, estado, total, observaciones)
          VALUES (?, ?, 'pendiente', ?, ?)`,
-        [idUsuario, idMesa, total, observaciones]
+        [idUsuario, idMesa, totalCalculado, observaciones]
       );
       idPedido = pedidoResult.insertId;
 
-      for (const item of items) {
+      for (const item of detallesValidados) {
         await conn.execute(
           `INSERT INTO detalle_pedidos (id_pedido, id_producto, cantidad, precio_unitario, subtotal, notas)
            VALUES (?, ?, ?, ?, ?, ?)`,
@@ -211,7 +276,7 @@ class MySQLPedidoRepository {
     return this.buscarPorId(idPedido);
   }
 
-  async actualizarConTransaccion(idPedido, { observaciones, total, items }) {
+  async actualizarConTransaccion(idPedido, { observaciones, items }) {
     const conn = await this.pool.getConnection();
 
     try {
@@ -228,10 +293,16 @@ class MySQLPedidoRepository {
         throw AppError.conflict("Solo se pueden modificar pedidos en estado pendiente");
       }
 
+      let totalRecalculado;
       if (items !== undefined) {
+        // RN-01 & RN-02: revalidar disponibilidad y precios vigentes dentro de la transacción
+        const { detallesValidados, totalCalculado } =
+          await this._validarYCalcularItemsEnTransaccion(conn, items);
+        totalRecalculado = totalCalculado;
+
         await conn.execute(`DELETE FROM detalle_pedidos WHERE id_pedido = ?`, [idPedido]);
 
-        for (const item of items) {
+        for (const item of detallesValidados) {
           await conn.execute(
             `INSERT INTO detalle_pedidos (id_pedido, id_producto, cantidad, precio_unitario, subtotal, notas)
              VALUES (?, ?, ?, ?, ?, ?)`,
@@ -254,9 +325,9 @@ class MySQLPedidoRepository {
         fields.push("observaciones = ?");
         params.push(observaciones);
       }
-      if (total !== undefined) {
+      if (totalRecalculado !== undefined) {
         fields.push("total = ?");
-        params.push(total);
+        params.push(totalRecalculado);
       }
 
       if (fields.length > 0) {
@@ -281,7 +352,7 @@ class MySQLPedidoRepository {
   async cambiarEstadoConTransaccion(
     idPedido,
     nuevoEstado,
-    { liberarMesaSiSinActivos = false } = {}
+    { liberarMesaSiSinActivos = false, estadosActualesPermitidos = null } = {}
   ) {
     const conn = await this.pool.getConnection();
 
@@ -296,12 +367,33 @@ class MySQLPedidoRepository {
         throw AppError.notFound("Pedido no encontrado");
       }
 
+      const estadoActual = rows[0].estado;
       const idMesa = rows[0].id_mesa;
 
-      await conn.execute(
-        `UPDATE pedidos SET estado = ? WHERE id_pedido = ?`,
-        [nuevoEstado, idPedido]
+      // Revalidación estricta dentro del bloqueo FOR UPDATE contra condiciones de carrera (TOCTOU)
+      if (estadoActual === "entregado" || estadoActual === "cancelado") {
+        throw AppError.conflict(
+          `El pedido ya se encuentra en estado final '${estadoActual}' y no admite cambios`
+        );
+      }
+
+      if (
+        Array.isArray(estadosActualesPermitidos) &&
+        !estadosActualesPermitidos.includes(estadoActual)
+      ) {
+        throw AppError.conflict(
+          `Transición concurrente inválida: el pedido se encuentra en estado '${estadoActual}'`
+        );
+      }
+
+      const [updateResult] = await conn.execute(
+        `UPDATE pedidos SET estado = ? WHERE id_pedido = ? AND estado = ?`,
+        [nuevoEstado, idPedido, estadoActual]
       );
+
+      if (updateResult && Number(updateResult.affectedRows) === 0) {
+        throw AppError.conflict("El estado del pedido fue modificado por otra operación concurrente");
+      }
 
       // RN-05: al entregar o cancelar el último pedido activo de una mesa, se libera automáticamente
       if (liberarMesaSiSinActivos) {
