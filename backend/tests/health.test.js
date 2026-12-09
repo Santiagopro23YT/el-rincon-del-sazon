@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const request = require("supertest");
 
-const { createApp } = require("../src/app");
+const { createApp, isOriginAllowed } = require("../src/app");
 const { buildPoolConfig } = require("../src/config/db");
 const { normalizeError } = require("../src/middlewares/errorHandler");
 const AppError = require("../src/errors/AppError");
@@ -97,4 +97,27 @@ test("buildPoolConfig activa SSL TLS 1.2 para TiDB Cloud cuando ssl=true", () =>
   });
 
   assert.equal(localCfg.ssl, undefined);
+});
+
+test("GET / retorna estado de bienvenida del servicio para despliegues cloud", async () => {
+  const app = createApp({ checkDb: async () => true });
+  const res = await request(app).get("/");
+
+  assert.equal(res.status, 200);
+  assert.equal(res.body.status, "ok");
+  assert.equal(res.body.health, "/api/health");
+});
+
+test("isOriginAllowed normaliza barras finales y soporta previews wildcard de Vercel", () => {
+  const allowed = [
+    "http://localhost:5173/",
+    "https://el-rincon-del-sazon.vercel.app/",
+    "https://*.vercel.app",
+  ];
+
+  assert.equal(isOriginAllowed(undefined, allowed), true);
+  assert.equal(isOriginAllowed("http://localhost:5173", allowed), true);
+  assert.equal(isOriginAllowed("https://el-rincon-del-sazon.vercel.app", allowed), true);
+  assert.equal(isOriginAllowed("https://el-rincon-preview-123.vercel.app", allowed), true);
+  assert.equal(isOriginAllowed("https://malicioso.ejemplo.com", allowed), false);
 });
