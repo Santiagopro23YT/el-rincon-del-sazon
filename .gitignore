@@ -13,8 +13,10 @@ frontend/.env
 
 # Compilados y cachés
 dist/
+frontend/dist/
 build/
 .vercel/
+.playwright-cli/
 coverage/
 .nyc_output/
 
