@@ -11,6 +11,7 @@ function createAuthenticateJWT(authService) {
       const token = authHeader.slice(7).trim();
       const usuario = await authService.validarToken(token);
       req.user = usuario;
+      req.authToken = token;
       return next();
     } catch (err) {
       return next(err);

@@ -9,15 +9,17 @@ Arquitectura desplegada en producción gratuita para el Proyecto Formativo #5 (*
 | **Aplicación Web (Frontend SPA)** | Vercel (Vite + React 19) | https://el-rincon-del-sazon.vercel.app | En línea (`200 OK`) |
 | **API REST (Backend Serverless)** | Vercel (Node.js + Express) | https://el-rincon-del-sazon-api.vercel.app | En línea (`200 OK`) |
 | **Salud de API + Base de Datos** | Vercel + TiDB Cloud | https://el-rincon-del-sazon-api.vercel.app/api/health | `database: connected` |
-| **Base de Datos MySQL Gestionada** | TiDB Cloud Serverless (TLS 1.2) | `el_rincon_del_sazon` (`7` tablas 3FN) | Activa |
+| **Base de Datos MySQL Gestionada** | TiDB Cloud Serverless (TLS 1.2) | `el_rincon_del_sazon` (`8` tablas: 7 dominio 3FN + `revoked_tokens`) | Activa |
 
-### Cuentas ficticias de demostración (datos semilla)
+### Cuentas activas en producción
 
-| Rol | Correo electrónico | Contraseña demo |
+Por seguridad (`v1.2.0`), las contraseñas de producción fueron rotadas a claves únicas generadas criptográficamente, se retiró la cuenta inactiva de demostración (`inactivo@elrincondelsazon.co`) y el acceso rápido demo fue eliminado de la pantalla de inicio de sesión. Las credenciales productivas se entregan por canal privado al evaluador y nunca se versionan en Git (el archivo `sql/seed.sql` se reserva exclusivamente para Docker local y pruebas automatizadas).
+
+| Rol | Correo electrónico | Estado |
 |---|---|---|
-| **Administrador** | `admin@elrincondelsazon.co` | `Sazon2026!` |
-| **Mesero** | `mesero@elrincondelsazon.co` | `Sazon2026!` |
-| **Cocinero** | `cocinero@elrincondelsazon.co` | `Sazon2026!` |
+| **Administrador** | `admin@elrincondelsazon.co` | Activo (clave rotada privada) |
+| **Mesero** | `mesero@elrincondelsazon.co` | Activo (clave rotada privada) |
+| **Cocinero** | `cocinero@elrincondelsazon.co` | Activo (clave rotada privada) |
 
 ## 2. Arquitectura cloud
 
@@ -46,9 +48,9 @@ TiDB Cloud Serverless — Base de datos MySQL compatible (el_rincon_del_sazon)
 - `DB_NAME=el_rincon_del_sazon`
 - `DB_SSL=true`
 - `DB_POOL_LIMIT=5`
-- `JWT_SECRET=<clave-aleatoria-minimo-32-caracteres>`
+- `JWT_SECRET=<clave-aleatoria-obligatoria-minimo-32-caracteres-rotada-en-produccion>`
 - `JWT_EXPIRES_IN=8h`
-- `CORS_ORIGIN=https://el-rincon-del-sazon.vercel.app,https://*.vercel.app`
+- `CORS_ORIGIN=https://el-rincon-del-sazon.vercel.app` *(lista blanca exacta; los comodines `*` y `*.vercel.app` son rechazados por el backend)*
 
 ### Proyecto Frontend en Vercel (`Root Directory: frontend`)
 
@@ -63,7 +65,7 @@ npm --prefix backend ci
 npm --prefix backend run db:init
 ```
 
-El script `backend/scripts/init-cloud-db.js` ejecuta de forma idempotente `sql/schema.sql` y `sql/seed.sql` sobre TLS 1.2 creando las 7 tablas normalizadas y los datos ficticios de demostración.
+El script `backend/scripts/init-cloud-db.js` ejecuta de forma idempotente `sql/schema.sql` y `sql/seed.sql` sobre TLS 1.2 creando las 8 tablas (`7` entidades 3FN + `revoked_tokens`) y los datos semilla base (en producción las claves se rotan inmediatamente tras la inicialización).
 
 ## 5. Configuración de monorepo (`Root Directory`) para autodespliegue continuo
 

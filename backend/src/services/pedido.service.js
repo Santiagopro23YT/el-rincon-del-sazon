@@ -236,8 +236,12 @@ class PedidoService {
       );
     }
 
+    const estadosPermitidosParaCancelar =
+      rol === "Administrador" ? ["pendiente", "en_preparacion", "listo"] : ["pendiente"];
+
     return this.pedidoRepository.cambiarEstadoConTransaccion(id, "cancelado", {
       liberarMesaSiSinActivos: true,
+      estadosActualesPermitidos: estadosPermitidosParaCancelar,
     });
   }
 }

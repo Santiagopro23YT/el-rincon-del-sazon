@@ -1,3 +1,4 @@
+const crypto = require("node:crypto");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const env = require("../config/env");
@@ -10,9 +11,10 @@ function sanitizeUser(user) {
 }
 
 class AuthService {
-  constructor(usuarioRepository, jwtConfig = env.jwt) {
+  constructor(usuarioRepository, jwtConfig = env.jwt, tokenRevocationRepository = null) {
     this.usuarioRepository = usuarioRepository;
     this.jwtConfig = jwtConfig;
+    this.tokenRevocationRepository = tokenRevocationRepository;
   }
 
   async iniciarSesion(correo, password) {
@@ -45,6 +47,7 @@ class AuthService {
 
     const token = jwt.sign(payload, this.jwtConfig.secret, {
       expiresIn: this.jwtConfig.expiresIn,
+      jwtid: crypto.randomUUID(),
     });
 
     return {
@@ -67,6 +70,13 @@ class AuthService {
       throw AppError.unauthorized("Token inválido o expirado");
     }
 
+    if (decoded.jti && this.tokenRevocationRepository) {
+      const revocado = await this.tokenRevocationRepository.estaRevocado(decoded.jti);
+      if (revocado) {
+        throw AppError.unauthorized("Sesión revocada. Inicie sesión nuevamente");
+      }
+    }
+
     const usuario = await this.usuarioRepository.buscarPorId(decoded.sub);
     if (!usuario || !usuario.activo) {
       throw AppError.unauthorized("Sesión inválida o usuario desactivado");
@@ -83,9 +93,30 @@ class AuthService {
     return sanitizeUser(usuario);
   }
 
-  cerrarSesion() {
+  async cerrarSesion(token) {
+    if (token && this.tokenRevocationRepository) {
+      let decoded;
+      try {
+        decoded = jwt.verify(token, this.jwtConfig.secret);
+      } catch (_err) {
+        throw AppError.unauthorized("Token inválido o expirado");
+      }
+
+      if (decoded.jti) {
+        const expiraEn = decoded.exp
+          ? new Date(decoded.exp * 1000)
+          : new Date(Date.now() + 8 * 60 * 60 * 1000);
+        await this.tokenRevocationRepository.revocar({
+          jti: decoded.jti,
+          idUsuario: decoded.sub,
+          expiraEn,
+        });
+      }
+    }
+
     return {
       message: "Sesión cerrada correctamente",
+      revoked: Boolean(token && this.tokenRevocationRepository),
     };
   }
 }

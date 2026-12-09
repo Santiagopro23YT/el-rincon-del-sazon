@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import {
   AlertCircle,
-  Check,
   Eye,
   EyeOff,
   Loader2,
@@ -11,27 +10,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { getDefaultRouteForRole, useAuth } from "../context/AuthContext";
-
-const DEMO_ACCOUNTS = [
-  {
-    rol: "Administrador",
-    shortRole: "Admin",
-    correo: "admin@elrincondelsazon.co",
-    hint: "Gestión total",
-  },
-  {
-    rol: "Mesero",
-    shortRole: "Mesero",
-    correo: "mesero@elrincondelsazon.co",
-    hint: "Salón y pedidos",
-  },
-  {
-    rol: "Cocinero",
-    shortRole: "Cocina",
-    correo: "cocinero@elrincondelsazon.co",
-    hint: "Comandas en turno",
-  },
-];
 
 const STATIONS = [
   {
@@ -90,13 +68,6 @@ export default function LoginPage() {
     if (submitError) setSubmitError("");
   };
 
-  const handleQuickFill = (account) => {
-    setCorreo(account.correo);
-    setPassword("Sazon2026!");
-    setFieldErrors({ correo: "", password: "" });
-    setSubmitError("");
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     const emailClean = correo.trim().toLowerCase();
@@ -129,7 +100,14 @@ export default function LoginPage() {
       const target = resolvePostLoginRoute(usuario.rol, location.state?.from?.pathname);
       navigate(target, { replace: true });
     } catch (err) {
-      setSubmitError(err.message || "Credenciales inválidas o cuenta inactiva.");
+      if (err.status === 429) {
+        setSubmitError(
+          err.message ||
+            "Demasiados intentos fallidos. Espera unos minutos antes de intentar de nuevo."
+        );
+      } else {
+        setSubmitError(err.message || "Credenciales inválidas o cuenta inactiva.");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -325,44 +303,10 @@ export default function LoginPage() {
             </form>
           </section>
 
-          {/* Accesos rápidos de demostración (cero truncamiento en 390px) */}
-          <section
-            aria-label="Accesos rápidos de demostración"
-            className="rounded-2xl border border-border-warm bg-surface p-4"
-          >
-            <p className="text-xs font-semibold text-cocoa">
-              Cuentas de demostración (toca para completar)
-            </p>
-            <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-              {DEMO_ACCOUNTS.map((acc) => {
-                const isSelected = correo.trim().toLowerCase() === acc.correo;
-                return (
-                  <button
-                    key={acc.rol}
-                    type="button"
-                    onClick={() => handleQuickFill(acc)}
-                    aria-pressed={isSelected}
-                    className={`btn-press flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left sm:flex-col sm:items-start sm:justify-center sm:gap-0.5 ${
-                      isSelected
-                        ? "border-brand bg-brand-soft text-brand-dark"
-                        : "border-border-warm bg-surface-inset text-espresso hover:border-border-strong hover:bg-surface-warm"
-                    }`}
-                  >
-                    <span className="flex items-center gap-1.5 text-xs font-bold">
-                      <span className="sm:hidden">{acc.rol}</span>
-                      <span className="hidden sm:inline">{acc.shortRole}</span>
-                      {isSelected && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                    </span>
-                    <span
-                      className={`text-xs ${isSelected ? "text-brand-dark" : "text-cocoa"}`}
-                    >
-                      {acc.hint}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+          <p className="text-center text-xs text-cocoa">
+            ¿Problemas de acceso? Solicita la activación o restablecimiento al administrador del
+            turno.
+          </p>
         </div>
       </main>
     </div>

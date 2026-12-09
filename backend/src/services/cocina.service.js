@@ -99,9 +99,10 @@ class CocinaService {
       );
     }
 
-    // RN-05: al marcar 'entregado', se libera la mesa si no tiene otros pedidos activos
+    // RN-04 & RN-05: revalidar el estado previo exacto dentro de la transacción FOR UPDATE
     return this.pedidoRepository.cambiarEstadoConTransaccion(id, nuevoEstado, {
       liberarMesaSiSinActivos: nuevoEstado === "entregado",
+      estadosActualesPermitidos: [actual.estado],
     });
   }
 }
