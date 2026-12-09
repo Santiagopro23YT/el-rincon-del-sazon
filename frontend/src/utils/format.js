@@ -64,3 +64,18 @@ export const PEDIDO_ESTADOS = {
     badgeClass: "bg-surface-warm text-cocoa border-border-warm",
   },
 };
+
+export const ROL_BADGES = {
+  Administrador: "bg-terracotta-soft text-terracotta border-terracotta/25",
+  Mesero: "bg-sage-soft text-sage border-sage/25",
+  Cocinero: "bg-saffron-soft text-saffron border-saffron/25",
+};
+
+export function getInitials(name = "") {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
+}
