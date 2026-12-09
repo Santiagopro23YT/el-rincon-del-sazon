@@ -65,6 +65,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **Mesas y Pedidos (`04_tables_orders`):** [Listado de mesas (200)](evidences/tests/04_tables_orders/01_postman_mesas_listado_200.png) · [Registro transaccional de pedido (201)](evidences/tests/04_tables_orders/02_postman_pedido_creado_201.png) · [Bloqueo RN-01 producto agotado (409)](evidences/tests/04_tables_orders/03_postman_pedido_producto_agotado_409.png)
   - **Cocina y Reportes (`05_kitchen_reports`):** [Tablero FIFO cocina (200)](evidences/tests/05_kitchen_reports/01_postman_cocina_comandas_fifo_200.png) · [Salto de estado RN-04 (409)](evidences/tests/05_kitchen_reports/02_postman_estado_salto_invalido_409.png) · [Reporte de ventas (200)](evidences/tests/05_kitchen_reports/03_postman_reporte_ventas_admin_200.png) · [Platos más solicitados RN-06 (200)](evidences/tests/05_kitchen_reports/04_postman_reporte_platos_admin_200.png)
   - **Colección automatizada Postman CLI (`postman/`):** [El_Rincon_del_Sazon.postman_collection.json](evidences/tests/postman/El_Rincon_del_Sazon.postman_collection.json) (38 peticiones · 60/60 aserciones)
+  - **Frontend Base (`06_frontend_base`):** [Vista escritorio 1440×900](evidences/tests/06_frontend_base/01_frontend_base_pc.png) · [Vista móvil 390×844](evidences/tests/06_frontend_base/02_frontend_base_movil.png)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
