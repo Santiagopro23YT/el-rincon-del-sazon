@@ -3,11 +3,12 @@ import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { RequireAuth, RequireRoles } from "./components/auth/ProtectedRoute";
 import AppShell from "./components/layout/AppShell";
+import CocinaPage from "./pages/CocinaPage";
 import HomeStatusPage from "./pages/HomeStatusPage";
 import LoginPage from "./pages/LoginPage";
 import MenuPage from "./pages/MenuPage";
 import MesasPedidosPage from "./pages/MesasPedidosPage";
-import ModulePlaceholder from "./pages/ModulePlaceholder";
+import ReportesPage from "./pages/ReportesPage";
 import UsuariosPage from "./pages/UsuariosPage";
 
 function RoleHomeRedirect() {
@@ -38,25 +39,12 @@ export default function App() {
             <Route index element={<RoleHomeRedirect />} />
             <Route path="mesas" element={<MesasPedidosPage />} />
             <Route path="menu" element={<MenuPage />} />
-            <Route
-              path="cocina"
-              element={
-                <ModulePlaceholder
-                  title="Tablero FIFO de Cocina"
-                  subtitle="Comandas ordenadas cronológicamente con avance secuencial de estados (RN-04)."
-                  nextStep="Paso 5"
-                />
-              }
-            />
+            <Route path="cocina" element={<CocinaPage />} />
             <Route
               path="reportes"
               element={
                 <RequireRoles allowedRoles={["Administrador"]}>
-                  <ModulePlaceholder
-                    title="Reportes Administrativos"
-                    subtitle="Ventas por rango de fechas, ticket promedio y ranking histórico de platos más solicitados."
-                    nextStep="Paso 5"
-                  />
+                  <ReportesPage />
                 </RequireRoles>
               }
             />
