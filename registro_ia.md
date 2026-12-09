@@ -42,18 +42,37 @@ A continuación se documentan los prompts más relevantes que guiaron el trabajo
 7. **Configuración de Penpot MCP y prototipado responsive:** configuración del servidor MCP de Penpot en Antigravity CLI, diseño de las pantallas PC y móvil con paridad 6×6, navegación interactiva y separación en `evidences/prototype/pc/` y `evidences/prototype/movil/`.
 8. **Informe de Avance de la Semana 1 (APA 7) y reorganización de evidencias:** renombrado de `evidence/` a `evidences/`, creación de `evidences/reports/Samuel_Ramirez_Informe_Semana_1.docx` con toda la evidencia visual y documental de la Semana 1, adjuntos de ubicación en el repositorio y enlace final a GitHub, validado visualmente en PDF.
 
-## 4. Compromiso de uso responsable y dominio técnico
+## 4. Uso de IA durante la Semana 2 (Sprint 2 — Backend y base de datos)
+
+| Entregable | Cómo se utilizó el agente de IA | Validación y ajustes del aprendiz |
+|---|---|---|
+| **Docker Compose y esquema MySQL (`sql/`)** | Diseño de `docker-compose.yml` (`mysql:8.0` + `node:22-alpine`), `backend/Dockerfile`, `sql/schema.sql` (7 tablas 3FN, `utf8mb4`) y `sql/seed.sql` (datos ficticios con hashes `bcrypt` reales). | Selección de **TiDB Cloud Serverless** como base de datos gestionada gratuita para producción en **Vercel** (tras verificar la descontinuación del plan gratuito MySQL en Aiven) y validación de imágenes Docker. |
+| **Backend base Express y adaptador Vercel** | Creación de la arquitectura modular en `backend/src/` (`env`, `db` con soporte `DB_SSL` TLS 1.2, `AppError`, `errorHandler`, `health`) y adaptador Serverless `backend/api/index.js` + `backend/vercel.json`. | Aprobación del plan paso a paso, organización de `evidences/tests/` por módulos y revisión de las capturas de Docker Desktop y `/api/health`. |
+| **Autenticación JWT, RBAC y usuarios (`HU-01`–`HU-03`)** | Implementación de `MySQLUsuarioRepository`, `AuthService`, `UsuarioService`, middlewares JWT/RBAC, pruebas `auth_usuarios.test.js` y capturas en `evidences/tests/02_auth_users/`. | Validación de respuestas `401` genérico, `403` por rol y desactivación lógica `RN-06` sin eliminación física. |
+| **Menú: categorías, productos y disponibilidad (`HU-04`–`HU-06`)** | Implementación de repositorios, servicios, filtros (`?categoriaId=`, `?search=`, `?disponible=`), validación `precio > 0`, cambio rápido de disponibilidad y corrección `SET NAMES utf8mb4` detectada durante la inspección visual en Postman. | Revisión en vivo de acentos UTF-8 en MySQL Docker y evidencias en `evidences/tests/03_menu/`. |
+| **Mesas y pedidos transaccionales (`HU-07`–`HU-08`)** | Implementación de `MySQLMesaRepository`, `MySQLPedidoRepository` con transacción SQL atómica (`FOR UPDATE`), bloqueo `RN-01`, cálculo de totales en servidor `RN-02` y ocupación automática `RN-05`. | Verificación de pruebas `16/16` y capturas en `evidences/tests/04_tables_orders/`. |
+| **Edición/cancelación, cocina FIFO y reportes (`HU-09`–`HU-13`)** | Extensión de pedidos (`RN-03`, `RN-05`), `CocinaService` (tablero FIFO y máquina de estados `RN-04`) y `MySQLReporteRepository`/`ReporteService` exclusivos de Administrador preservando platos desactivados (`RN-06`). | Validación de pruebas `19/19`, ejecución en MySQL 8.0 real y capturas en `evidences/tests/05_kitchen_reports/`. |
+| **Documentación API (Word APA 7) y Postman CLI** | Generación de `evidences/documentation/Documentacion_API_El_Rincon_del_Sazon.docx` (APA 7, Arial 12, TOC actualizable e inspección visual de las 12 páginas en PDF), `docs/API.md` y la colección `El_Rincon_del_Sazon.postman_collection.json` ejecutada al 100% con Postman CLI (`38/38` peticiones, `60/60` aserciones). | Solicitud explícita del aprendiz de entregar la documentación de la API en formato Word dentro de `evidences/documentation/` en coherencia con el SRS y las Historias de Usuario. |
+
+## 5. Prompts principales utilizados en la Semana 2
+
+1. **Planificación del Sprint 2 y estrategia cloud:** diseño por pasos de la Semana 2 combinando Docker Compose local (`mysql:8.0` + `node:22-alpine`), despliegue objetivo en Vercel y evaluación de TiDB Cloud Serverless vs. Aiven.
+2. **Integración de MCP Computer Use y Postman CLI:** configuración del servidor MCP `computer-use` (Ghosthand) y definición de estrategia híbrida (Postman Desktop + capturas por módulo en `evidences/tests/` + ejecución integral final en Postman CLI).
+3. **Implementación incremental por módulos (`v0.2.2` a `v0.2.8`):** ejecución controlada paso a paso en worktrees aislados desde `origin/dev`, con pruebas automatizadas (`node --test` + `supertest`), validación en Docker y promoción por 3 Pull Requests.
+4. **Documentación formal de la API REST y cierre de Semana 2:** generación de `Documentacion_API_El_Rincon_del_Sazon.docx` en `evidences/documentation/` bajo normas APA 7 y Arial 12, colección Postman CLI ejecutable y cierre documental en `v0.3.0`.
+
+## 6. Compromiso de uso responsable y dominio técnico
 
 - Todo entregable generado con asistencia del agente fue revisado, validado y ajustado bajo el criterio del aprendiz antes de su publicación en `main`.
-- Ningún token privado (como claves de Penpot MCP o tokens de acceso) se almacena dentro del repositorio Git.
-- En el prototipo y la documentación se utilizan únicamente datos ficticios.
-- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML y diseño visual para sustentarla y realizar ajustes en vivo.
+- Ningún token privado (claves de Penpot MCP, API keys de Postman CLI, credenciales de GitHub o secretos `.env`) se almacena dentro del repositorio Git.
+- En el prototipo, base de datos semilla y documentación se utilizan únicamente datos ficticios.
+- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL y pruebas para sustentarla y realizar ajustes en vivo.
 
-## 5. Seguimiento para próximos sprints
+## 7. Seguimiento para próximos sprints
 
 | Sprint | Estado del registro de IA |
 |---|---|
 | **Semana 1 — Análisis y diseño** | Documentado y completado. |
-| **Semana 2 — Backend y base de datos** | En progreso (documentando Docker Compose, esquema MySQL/TiDB Cloud, API REST Express y capturas en Postman Desktop con MCP Computer Use). |
+| **Semana 2 — Backend y base de datos** | Documentado y completado. |
 | **Semana 3 — Frontend e integración** | Pendiente (se documentarán prompts de componentes React, integración con API y validaciones). |
 | **Semana 4 — Pruebas y despliegue** | Pendiente (se documentarán prompts de pruebas funcionales, despliegue MVP y cierre final). |
