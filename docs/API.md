@@ -12,15 +12,15 @@ Referencia técnica rápida de la API REST del proyecto **El Rincón del Sazón*
 # Levantar MySQL 8.0 y backend Express
 docker compose up -d --build
 
-# Ejecutar pruebas automatizadas (19/19)
+# Ejecutar pruebas automatizadas (29/29)
 npm --prefix backend test
 
 # Ejecutar colección completa con Postman CLI (38 peticiones / 60 aserciones)
 postman collection run evidences/tests/postman/El_Rincon_del_Sazon.postman_collection.json
 ```
 
-### Credenciales semilla ficticias (`sql/seed.sql`)
-Contraseña de prueba común: `Sazon2026!`
+### Credenciales semilla ficticias para desarrollo local (`sql/seed.sql`)
+Contraseña de prueba común (exclusiva para Docker local y pruebas automatizadas; en producción las claves están rotadas y no se exponen en el repositorio): `Sazon2026!`
 
 | Rol | Correo | Estado |
 |---|---|---|
@@ -37,7 +37,7 @@ Todas las rutas (excepto `GET /api/health` y `POST /api/auth/login`) requieren c
 Authorization: Bearer <token_jwt>
 ```
 
-Formato unificado de errores HTTP (`400`, `401`, `403`, `404`, `409`, `500`, `503`):
+Formato unificado de errores HTTP (`400`, `401`, `403`, `404`, `409`, `429`, `500`, `503`):
 
 ```json
 {
@@ -57,9 +57,9 @@ Formato unificado de errores HTTP (`400`, `401`, `403`, `404`, `409`, `500`, `50
 ### Autenticación y usuarios (`HU-01` a `HU-03`, `RN-06`)
 | Método | Ruta | Roles | Descripción |
 |---|---|---|---|
-| `POST` | `/api/auth/login` | Público | Autentica credenciales y emite JWT sin `passwordHash` (`200` / `401`). |
-| `GET` | `/api/auth/me` | Todos | Retorna el perfil del usuario autenticado (`200`). |
-| `POST` | `/api/auth/logout` | Todos | Cierre lógico de sesión (`200`). |
+| `POST` | `/api/auth/login` | Público | Autentica credenciales y emite JWT con `jti` único sin `passwordHash` (`200` / `401`). Protegido con limitación de intentos (`5` fallos / `15` min → `429` con `Retry-After`). |
+| `GET` | `/api/auth/me` | Todos | Retorna el perfil del usuario autenticado validando firma JWT y ausencia en `revoked_tokens` (`200` / `401`). |
+| `POST` | `/api/auth/logout` | Todos | Revoca de forma persistente el `jti` del token en `revoked_tokens` impidiendo su reutilización (`200`). |
 | `GET` | `/api/usuarios/roles` | Administrador | Lista roles operativos (`200`). |
 | `GET` | `/api/usuarios` | Administrador | Lista usuarios (`?incluirInactivos=true`) (`200`). |
 | `GET` | `/api/usuarios/:id` | Administrador | Obtiene usuario por ID (`200` / `404`). |

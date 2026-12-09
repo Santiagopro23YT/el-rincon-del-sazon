@@ -227,4 +227,36 @@ describe("Integración Full-Stack (Nginx SPA + Express API + MySQL 8.0)", () => 
     assert.equal(historico.activo, false);
     assert.ok(Number(historico.cantidadVendida) >= 3);
   });
+
+  it("revoca sesiones en MySQL al cerrar sesión, bloquea fuerza bruta (429) y restringe CORS", async () => {
+    // 1. Revocación real de JWT en tabla revoked_tokens
+    const tempLogin = await login("cocinero@elrincondelsazon.co");
+    assert.equal(tempLogin.status, 200);
+    const logoutRes = await apiJson("/auth/logout", {
+      method: "POST",
+      token: tempLogin.data.token,
+    });
+    assert.equal(logoutRes.status, 200);
+    assert.equal(logoutRes.data.revoked, true);
+
+    const revokedMe = await apiJson("/auth/me", { token: tempLogin.data.token });
+    assert.equal(revokedMe.status, 401);
+
+    // 2. CORS estricto: rechaza orígenes externos y comodines no listados
+    const corsBlocked = await fetch(`${API_URL}/health`, {
+      headers: { Origin: "https://atacante.vercel.app" },
+    });
+    assert.equal(corsBlocked.status, 200);
+    assert.equal(corsBlocked.headers.get("access-control-allow-origin"), null);
+
+    // 3. Limitación de intentos de login (429 tras 5 fallos) sobre un correo dedicado
+    const bruteEmail = `bruteforce-${Date.now()}@elrincondelsazon.co`;
+    for (let i = 0; i < 5; i += 1) {
+      const attempt = await login(bruteEmail, "clave_invalida");
+      assert.equal(attempt.status, 401);
+    }
+    const throttled = await login(bruteEmail, "clave_invalida");
+    assert.equal(throttled.status, 429);
+    assert.equal(throttled.data.code, "TOO_MANY_REQUESTS");
+  });
 });

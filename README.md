@@ -21,6 +21,16 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 | **Cocina** | Visualización de comandas activas y actualización de estados de preparación (`pendiente`, `en preparación`, `listo`, `entregado`). |
 | **Administración** | Autenticación y roles de usuario, gestión de mesas y reportes básicos de operación. |
 
+### Funcionalidades adicionales y valor agregado (más allá del alcance base)
+
+Además de cumplir con el 100 % de los requisitos y entregables solicitados en el proyecto formativo, el aprendiz incorporó por iniciativa propia mejoras operativas, visuales y de seguridad propias de un entorno de producción real:
+
+- **Resumen del Turno en vivo (`/`):** vista ejecutiva en tiempo real para el Administrador con ventas del día, ocupación de mesas, alertas inmediatas de pedidos listos en pase y control de platos agotados.
+- **Tablero KDS con semáforo SLA en vivo:** temporizador monoespaciado por comanda (`<10 min` neutro, `10–19 min` azafrán, `>=20 min` carmesí), cola local por etapa y pausa automática del polling cuando la pestaña está oculta.
+- **Sistema visual «Comandero & Mesón» e identidad propia:** auditoría heurística dual-agent (Impeccable `35/35` hallazgos resueltos), paleta semántica de 7 tintas, *bottom-sheet* móvil en salón, logo institucional (`logo.png` / `favicon.png`) y prototipo Penpot alineado 1:1 en 14 vistas.
+- **Endurecimiento de seguridad e integridad transaccional (`v1.2.0`):** `JWT_SECRET` obligatorio (`>= 32` caracteres) y rotado en producción, CORS restringido por lista blanca exacta sin comodines, limitación de intentos de login (`429 Too Many Requests` + `Retry-After`), revocación persistente de sesiones JWT en tabla `revoked_tokens`, revalidación `FOR UPDATE` anti-TOCTOU dentro de las transacciones SQL de pedidos/estados y retiro de cuentas demo en producción.
+- **Calidad automatizada y despliegue continuo:** suites multi-capa (`29/29` backend, `38/38` Postman CLI, `10/10` unitarias frontend, `7/7` E2E full-stack) y CI/CD en Vercel monorepo + TiDB Cloud Serverless sobre TLS 1.2.
+
 ## Stack tecnológico
 
 - **Frontend:** React (interfaz responsive).
@@ -81,6 +91,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **Pruebas Funcionales y de Usabilidad (`12_usability_functional`):** [Vista Tablet 768×1024 Mesas](evidences/tests/12_usability_functional/01_usabilidad_tablet_768_mesas.png) · [Bloqueo RBAC 403 Mesero](evidences/tests/12_usability_functional/02_usabilidad_rbac_403_mesero.png) · [Validación rango de fechas Reportes](evidences/tests/12_usability_functional/03_usabilidad_validacion_fechas_reportes.png) · [Estrés UI móvil Menú](evidences/tests/12_usability_functional/04_usabilidad_stress_movil_menu.png)
   - **Despliegue MVP en Producción (`13_production_vercel`):** [Inicio conectado a Vercel + TiDB Cloud PC](evidences/tests/13_production_vercel/01_produccion_vercel_inicio_pc.png) · [Salón de Mesas en producción PC](evidences/tests/13_production_vercel/02_produccion_vercel_mesas_pc.png) · [Menú en producción móvil](evidences/tests/13_production_vercel/03_produccion_vercel_movil.png)
   - **Rediseño Visual "Comandero & Mesón" y Logo (`14_redesign_comandero_meson`):** [Login con logo PC](evidences/tests/14_redesign_comandero_meson/01_login_logo_pc.png) · [Resumen del Turno PC](evidences/tests/14_redesign_comandero_meson/02_resumen_turno_pc.png) · [Salón de Mesas PC](evidences/tests/14_redesign_comandero_meson/03_mesas_pedidos_pc.png) · [Cocina KDS con SLA PC](evidences/tests/14_redesign_comandero_meson/04_cocina_kds_sla_pc.png) · [Menú con interruptores PC](evidences/tests/14_redesign_comandero_meson/05_menu_switches_pc.png) · [Reportes y cierre PC](evidences/tests/14_redesign_comandero_meson/06_reportes_cierre_pc.png) · [Equipo y Usuarios PC](evidences/tests/14_redesign_comandero_meson/07_equipo_usuarios_pc.png) · [Mesas móvil + bottom-sheet](evidences/tests/14_redesign_comandero_meson/08_movil_mesas_bottomsheet.png) · [Menú móvil con header fijo al hacer scroll](evidences/tests/14_redesign_comandero_meson/09_movil_menu_scroll_header.png)
+  - **Endurecimiento de Seguridad e Integridad `v1.2.0` (`15_security_hardening`):** [Login producción sin demos PC](evidences/tests/15_security_hardening/01_login_sin_demos_pc.png) · [Login producción sin demos móvil](evidences/tests/15_security_hardening/02_login_sin_demos_movil.png) · [Bloqueo fuerza bruta 429 en UI](evidences/tests/15_security_hardening/03_login_rate_limit_429_pc.png) · Suites `29/29` backend + `7/7` E2E full-stack
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
