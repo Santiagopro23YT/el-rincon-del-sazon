@@ -12,6 +12,7 @@ Documentación transversal del uso de herramientas de Inteligencia Artificial du
 | **Modelo de IA** | **Gemini 4 Neon** (modo de razonamiento **High**) | Operado como **agente autónomo** mediante Antigravity CLI, capaz de analizar archivos locales, planificar entregas, ejecutar scripts de generación/validación, gestionar Git/GitHub y verificar resultados visuales antes de publicar. |
 | **MCP Penpot** | Conexión **Streamable HTTP** (`https://design.penpot.app/mcp/stream`) | Diseño directo dentro de Penpot: creación de proyecto y archivo, biblioteca local de 12 colores, 12 pantallas responsive (6 escritorio `1440×900` y 6 móvil `390×844`), flujos interactivos (`navigate-to`) y exportación visual (`export_shape`). |
 | **MCP Computer Use** | **Ghosthand** (`computer-use` por stdio en Antigravity CLI) | Operación automatizada y supervisada de **Docker Desktop** y **Postman Desktop** para ejecutar peticiones reales contra la API local y capturar evidencias visuales en `evidences/tests/`. |
+| **Pruebas E2E en navegador** | **Playwright CLI** (`playwright-cli` en Chromium headless) | Ejecución de flujos interactivos reales por rol, verificación de `0` errores de consola y captura exacta de vistas responsive en escritorio (`1440×900`) y móvil (`390×844`). |
 | **Automatización documental** | Python (`python-docx`, `Pillow`, `pypdfium2`) + Microsoft Word | Construcción de documentos Word bajo normas APA 7 y Arial 12, actualización automática de tablas de contenido en Word e inspección visual página por página. |
 | **Modelado de diagramas** | Generación y validación XML `.drawio` + `app.diagrams.net` | Diseño de MER, casos de uso y diagramas de clases sobre plantillas base suministradas por el aprendiz, con revisión y exportación manual a `.png`. |
 | **Control de versiones** | Git + GitHub CLI (`gh`) | Ejecución supervisada del flujo de ramas y 3 Pull Requests (`<rama>` → `dev` → `qa` → `main`) bajo Conventional Commits. |
@@ -61,18 +62,37 @@ A continuación se documentan los prompts más relevantes que guiaron el trabajo
 3. **Implementación incremental por módulos (`v0.2.2` a `v0.2.8`):** ejecución controlada paso a paso en worktrees aislados desde `origin/dev`, con pruebas automatizadas (`node --test` + `supertest`), validación en Docker y promoción por 3 Pull Requests.
 4. **Documentación formal de la API REST y cierre de Semana 2:** generación de `Documentacion_API_El_Rincon_del_Sazon.docx` en `evidences/documentation/` bajo normas APA 7 y Arial 12, colección Postman CLI ejecutable y cierre documental en `v0.3.0`.
 
-## 6. Compromiso de uso responsable y dominio técnico
+## 6. Uso de IA durante la Semana 3 (Sprint 3 — Frontend e integración)
+
+| Entregable | Cómo se utilizó el agente de IA | Validación y ajustes del aprendiz |
+|---|---|---|
+| **Base React 19, sistema visual cálido y Docker/Vercel (`v0.3.2`)** | Creación desde cero de `frontend/` (React 19, Vite 6, Tailwind CSS v4, React Router 7, Lucide Icons, Sonner), cliente HTTP (`src/api/client.js`), utilidades COP, `AppShell` responsive, `frontend/Dockerfile` multi-etapa con Nginx y `frontend/vercel.json`. | Decisión explícita del aprendiz de **construir el diseño desde cero** (sin replicar el prototipo de Penpot), elección del estilo *Editorial gastronómico cálido* y validación de capturas PC/móvil en `evidences/tests/06_frontend_base/`. |
+| **Autenticación JWT, RBAC y gestión de usuarios (`v0.3.3`)** | Implementación de `AuthContext.jsx`, guardas `RequireAuth`/`RequireRoles` (pantalla `403`), `LoginPage.jsx` con accesos ficticios demo y redirección segura por rol, y `UsuariosPage.jsx` con CRUD completo y `RN-06`. | Verificación del redireccionamiento seguro entre sesiones en terminales compartidos y capturas en `evidences/tests/07_ui_auth_users/`. |
+| **Gestión del menú y disponibilidad rápida (`v0.3.4`)** | Implementación de `menu.api.js` y `MenuPage.jsx` con filtros en tiempo real, interruptor rápido *Disponible/Agotado* (`HU-06`), modales CRUD para Administrador y vista solo lectura para Mesero/Cocinero. | Revisión de permisos diferenciados por perfil y evidencias en `evidences/tests/08_ui_menu/`. |
+| **Salón de mesas y constructor de pedidos POS (`v0.3.5`)** | Implementación de `mesas.api.js`, `pedidos.api.js` y `MesasPedidosPage.jsx` con mapa interactivo de mesas, protección `RN-05`, bloqueo de productos agotados `RN-01`, cálculo en servidor `RN-02` y edición limitada a estado `pendiente` `RN-03`. | Validación interactiva del flujo Mesero en Docker Compose y capturas en `evidences/tests/09_ui_tables_orders/`. |
+| **Tablero FIFO de cocina y reportes gerenciales (`v0.3.6`)** | Implementación de `cocina.api.js`, `reportes.api.js`, `CocinaPage.jsx` (Kanban-FIFO 3 columnas PC / pestañas móvil, auto-actualización 10s, transición secuencial `RN-04`) y `ReportesPage.jsx` (exclusivo Admin, `HU-12`/`HU-13`, etiqueta `Desactivado (RN-06)`). | Corrección de etiqueta de pestaña móvil (`Preparando`), ajuste de capturas móviles sin solapamiento de barra fija y validación del flujo completo Cocinero → Mesero → Admin en `evidences/tests/10_ui_kitchen_reports/`. |
+| **Pruebas automatizadas e integración full-stack (`v0.3.7`)** | Retiro de `ModulePlaceholder.jsx`, suite unitaria `frontend/tests/unit.test.js` (`10/10`), suite de integración `frontend/tests/integration_e2e.test.js` (`6/6` contra Docker Compose), auditoría Playwright (`0` errores de consola) y verificación de build limpio para Vercel. | Confirmación de cobertura de `RN-01` a `RN-06`, build `vite build` limpio en `4.15 s` y evidencia integral en `evidences/tests/11_frontend_integration/`. |
+| **Informe de Avance — Semana 3 (Word APA 7, `v0.4.0`)** | Generación de `evidences/reports/Samuel_Ramirez_Informe_Semana_3.docx` bajo normas APA 7 y Arial 12, TOC nativa actualizada vía Microsoft Word, 17 evidencias visuales PC/móvil y anexos clicables de GitHub, auditado página a página en PDF. | Verificación de paginación balanceada (19 páginas), cumplimiento APA 7 sin líneas decorativas y cierre formal de la Semana 3. |
+
+## 7. Prompts principales utilizados en la Semana 3
+
+1. **Planificación del Sprint 3 y rediseño desde cero:** solicitud de plan por pasos para el frontend React indicando expresamente no seguir el prototipo de Penpot y definir una identidad visual editorial gastronómica cálida desde cero.
+2. **Construcción incremental por módulos (`v0.3.2` a `v0.3.6`):** ejecución controlada en worktrees aislados desde `origin/dev`, verificando cada módulo con Docker Compose y Playwright CLI en escritorio (`1440×900`) y móvil (`390×844`) antes de promover por 3 Pull Requests.
+3. **Pruebas de integración full-stack y preparación Vercel (`v0.3.7`):** implementación de pruebas unitarias y E2E contra el stack completo, auditoría de cero errores en consola y validación de compilación limpia de producción.
+4. **Cierre documental e Informe de Avance Semana 3 (`v0.4.0`):** actualización de `registro_ia.md`, `README.md` y `CHANGELOG.md`, junto con la generación y revisión visual en PDF de `Samuel_Ramirez_Informe_Semana_3.docx`.
+
+## 8. Compromiso de uso responsable y dominio técnico
 
 - Todo entregable generado con asistencia del agente fue revisado, validado y ajustado bajo el criterio del aprendiz antes de su publicación en `main`.
 - Ningún token privado (claves de Penpot MCP, API keys de Postman CLI, credenciales de GitHub o secretos `.env`) se almacena dentro del repositorio Git.
-- En el prototipo, base de datos semilla y documentación se utilizan únicamente datos ficticios.
-- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL y pruebas para sustentarla y realizar ajustes en vivo.
+- En el prototipo, base de datos semilla, interfaz web y documentación se utilizan únicamente datos ficticios.
+- El aprendiz comprende cada decisión de requisitos, modelado relacional, arquitectura UML, backend Express/MySQL, frontend React/Tailwind y pruebas para sustentarla y realizar ajustes en vivo.
 
-## 7. Seguimiento para próximos sprints
+## 9. Seguimiento para próximos sprints
 
 | Sprint | Estado del registro de IA |
 |---|---|
 | **Semana 1 — Análisis y diseño** | Documentado y completado. |
 | **Semana 2 — Backend y base de datos** | Documentado y completado. |
-| **Semana 3 — Frontend e integración** | Pendiente (se documentarán prompts de componentes React, integración con API y validaciones). |
-| **Semana 4 — Pruebas y despliegue** | Pendiente (se documentarán prompts de pruebas funcionales, despliegue MVP y cierre final). |
+| **Semana 3 — Frontend e integración** | Documentado y completado. |
+| **Semana 4 — Pruebas y despliegue** | Pendiente (se documentarán prompts de pruebas funcionales/usabilidad, despliegue MVP en Vercel + TiDB Cloud y sustentación final). |
