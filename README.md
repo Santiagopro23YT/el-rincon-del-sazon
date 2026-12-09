@@ -5,6 +5,8 @@ Proyecto formativo **#5** (Nivel Básico) del programa **Tecnólogo en Análisis
 - **Aprendiz:** Samuel Santiago Ramirez Fierro
 - **Ficha:** 3407799
 - **Repositorio:** [el-rincon-del-sazon](https://github.com/Santiagopro23YT/el-rincon-del-sazon)
+- **MVP desplegado (Frontend Vercel):** [https://el-rincon-del-sazon.vercel.app](https://el-rincon-del-sazon.vercel.app)
+- **API REST en producción (Vercel + TiDB Cloud):** [https://el-rincon-del-sazon-api.vercel.app/api/health](https://el-rincon-del-sazon-api.vercel.app/api/health)
 
 ## Descripción y alcance
 
@@ -45,6 +47,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 - [Historias de Usuario y Product Backlog](evidences/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx)
 - [Documentación Técnica de la API REST (Word APA 7)](evidences/documentation/Documentacion_API_El_Rincon_del_Sazon.docx) · [Referencia rápida (Markdown)](docs/API.md)
 - [Plan y Reporte de Pruebas Funcionales y de Usabilidad (Word APA 7)](evidences/documentation/Plan_y_Reporte_de_Pruebas_El_Rincon_del_Sazon.docx)
+- [Guía de despliegue MVP (Vercel + TiDB Cloud + Docker)](docs/DESPLIEGUE.md)
 - **Base de datos y contenedores:** [Esquema MySQL (`sql/schema.sql`)](sql/schema.sql) · [Datos semilla (`sql/seed.sql`)](sql/seed.sql) · [Docker Compose (`docker-compose.yml`)](docker-compose.yml) · [Plantilla de entorno (`.env.example`)](.env.example)
 - [Modelo Entidad-Relación (MER — imagen)](evidences/mer/png/MER.png) · [Editable draw.io](evidences/mer/draw/MER.drawio)
 - **Diagramas de casos de uso (UML 2.5):**
@@ -74,6 +77,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
   - **UI Cocina FIFO y Reportes (`10_ui_kitchen_reports`):** [Tablero FIFO Cocina PC](evidences/tests/10_ui_kitchen_reports/01_cocina_fifo_pc.png) · [Tablero FIFO Cocina móvil](evidences/tests/10_ui_kitchen_reports/02_cocina_fifo_movil.png) · [Reportes Admin PC](evidences/tests/10_ui_kitchen_reports/03_reportes_admin_pc.png) · [Reportes Admin móvil](evidences/tests/10_ui_kitchen_reports/04_reportes_admin_movil.png)
   - **Integración Frontend Full-Stack (`11_frontend_integration`):** [Panel de Inicio — 5 módulos activos PC](evidences/tests/11_frontend_integration/01_panel_inicio_modulos_activos_pc.png) · Suite `frontend/tests/` (`10/10` unitarias · `6/6` E2E full-stack · `0` errores de consola)
   - **Pruebas Funcionales y de Usabilidad (`12_usability_functional`):** [Vista Tablet 768×1024 Mesas](evidences/tests/12_usability_functional/01_usabilidad_tablet_768_mesas.png) · [Bloqueo RBAC 403 Mesero](evidences/tests/12_usability_functional/02_usabilidad_rbac_403_mesero.png) · [Validación rango de fechas Reportes](evidences/tests/12_usability_functional/03_usabilidad_validacion_fechas_reportes.png) · [Estrés UI móvil Menú](evidences/tests/12_usability_functional/04_usabilidad_stress_movil_menu.png)
+  - **Despliegue MVP en Producción (`13_production_vercel`):** [Inicio conectado a Vercel + TiDB Cloud PC](evidences/tests/13_production_vercel/01_produccion_vercel_inicio_pc.png) · [Salón de Mesas en producción PC](evidences/tests/13_production_vercel/02_produccion_vercel_mesas_pc.png) · [Menú en producción móvil](evidences/tests/13_production_vercel/03_produccion_vercel_movil.png)
 - [Registro de uso responsable de IA](registro_ia.md)
 - [Guía de flujo de trabajo y Pull Requests](CONTRIBUTING.md)
 - [Convenciones de commits](docs/COMMITS.md)
