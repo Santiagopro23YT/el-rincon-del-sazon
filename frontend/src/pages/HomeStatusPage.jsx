@@ -54,7 +54,7 @@ const MODULES = [
     description: "Inicio de sesión JWT, control de permisos por rol y administración de personal.",
     icon: Users,
     accent: "bg-surface-warm text-espresso",
-    step: "Paso 2",
+    step: "Activo",
   },
 ];
 
