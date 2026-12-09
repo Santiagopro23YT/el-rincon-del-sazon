@@ -44,6 +44,7 @@ Aplicación web para la gestión integral de pedidos en un restaurante, enfocada
 - [Especificación de Requisitos de Software (SRS)](evidences/documentation/SRS_El_Rincon_del_Sazon.docx)
 - [Historias de Usuario y Product Backlog](evidences/documentation/Historias_Usuario_y_Product_Backlog_El_Rincon_del_Sazon.docx)
 - [Documentación Técnica de la API REST (Word APA 7)](evidences/documentation/Documentacion_API_El_Rincon_del_Sazon.docx) · [Referencia rápida (Markdown)](docs/API.md)
+- [Plan y Reporte de Pruebas Funcionales y de Usabilidad (Word APA 7)](evidences/documentation/Plan_y_Reporte_de_Pruebas_El_Rincon_del_Sazon.docx)
 - **Base de datos y contenedores:** [Esquema MySQL (`sql/schema.sql`)](sql/schema.sql) · [Datos semilla (`sql/seed.sql`)](sql/seed.sql) · [Docker Compose (`docker-compose.yml`)](docker-compose.yml) · [Plantilla de entorno (`.env.example`)](.env.example)
 - [Modelo Entidad-Relación (MER — imagen)](evidences/mer/png/MER.png) · [Editable draw.io](evidences/mer/draw/MER.drawio)
 - **Diagramas de casos de uso (UML 2.5):**
