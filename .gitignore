@@ -17,6 +17,7 @@ frontend/dist/
 build/
 .vercel/
 .playwright-cli/
+.impeccable/
 coverage/
 .nyc_output/
 
